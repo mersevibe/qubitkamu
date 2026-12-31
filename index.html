@@ -40,15 +40,24 @@ header{display:grid;grid-template-columns:32px minmax(0,1fr) 32px;gap:8px;align-
   .actions>button{padding-inline:6px}
 }
 @media(max-width:600px){.clipping{margin:32px 4px 34px}}
+header .info-button{grid-row:1;grid-column:1;justify-self:start}
+header #topBtn{grid-column:3;justify-self:end;display:grid;place-items:center}
+#topDialog{width:min(440px,92vw);max-height:85vh;overflow:auto}
+#topRows li{padding:7px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+#topRows b{float:right}
 </style>
 </head>
 <body><main>
-<header><h1 class="game-title">QUBIT <span>vagy</span> KAMU ?</h1><button id="infoBtn" class="info-button" type="button" aria-label="Játékszabályok" title="Játékszabályok">i</button></header>
+<header><h1 class="game-title">QUBIT <span>vagy</span> KAMU ?</h1><button id="infoBtn" class="info-button" type="button" aria-label="Játékszabályok" title="Játékszabályok">i</button><button type="button" class="info-button" id="topBtn" title="Toplista" aria-label="Toplista"><svg width="72%" height="72%" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v5a6 6 0 0 1-12 0zM6 5H2q0 6 5 6M18 5h4q0 6-5 6M12 14v6M7 21h10"/></svg></button></header>
+<dialog id="topDialog" aria-labelledby="topTitle">
+<div class="rules-head"><h2 id="topTitle">Toplista</h2><button class="secondary" id="closeTop" aria-label="Bezárás">×</button></div>
+<p class="small" role="status" id="topMessage"></p><ol id="topRows"></ol>
+<button id="reloadTop" class="secondary">Frissítés</button></dialog>
 <dialog id="rules" aria-labelledby="rulesTitle"><div class="rules-head"><h2 id="rulesTitle">Játékszabályok</h2><button id="closeRules" class="secondary" aria-label="Bezárás">×</button></div>
 <p>Döntsd el, hogy a szöveg megjelent-e a Qubiten, vagy kamu hír. Ha felismertél egy valódi Qubit-ről származó szöveget, akkor tippeld meg a megjelenés hónapját is.</p>
-<h3>Pontozás:</h3>
-<p>A kezdő alappont 10. A szorzó 100%-ról indul. A játék végén az összpontszám a kettő szorzata.</p>
-<p>A tévesen kamunak minősített Qubitért nem jár pont.</p>
+<h3 style="font-size:1.4rem">Pontozás</h3>
+<p>A kezdő alappont 10 pont. A szorzó 100%-ról indul. A játék végén az összpontszám a kettő szorzata.</p>
+<p>Egy tévesen kamunak minősített igazi Qubit cikkből származó részlet esetén nem jár pont.</p>
 <p>A felismert kamu +10 százalékpont, a fel nem ismert kamu −10 százalékpont a szorzóhoz.</p>
 <p>Qubit cikk időpontjának tippelése esetén az alappontszámot növelhetjük. Egy hónapra pontos tipp +50 pontot ér, 1, 2 vagy 3 hónap eltérés rendre +40, +30 vagy +20 pont. Minden más esetben a véletlen tippek átlagos hibájához viszonyítunk. Három hónap és az átlagos hiba között 20-ról 10-re, az átlagos hiba fölött pedig a lehetséges legnagyobb eltérésig 10-ről 0-ra csökken a pontszám lineárisan.</p>
 <p>Nulla szorzónál vége a játéknak. A futam legfeljebb 17 körös. Minden körben egymástól függetlenül 50% eséllyel érkezik Qubit cikkből részlet vagy kamu.</p>
@@ -1923,7 +1932,7 @@ function finish(lost){phase='end';switchView('end');const s=stats();$('endLabel'
 function formatTimestamp(d){return new Intl.DateTimeFormat('hu-HU',{year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit'}).format(d);}
 function saveResult(){if(phase!=='end')return;const c=document.createElement('canvas');c.width=1200;c.height=1000;const g=c.getContext('2d');const ink='#17201d',paper='#f4efe4';g.fillStyle=paper;g.fillRect(0,0,c.width,c.height);g.fillStyle=ink;const line=(text,x,y,size,weight=500,color=ink)=>{g.fillStyle=color;g.font=`${weight} ${size}px system-ui, sans-serif`;g.fillText(text,x,y);};line('QUBIT vagy KAMU ?',70,104,64,900);g.fillRect(70,135,1060,4);line(state.mult===0?'GAME OVER':'VÉGEREDMÉNY',70,205,27,800);line(num(finalPoints(state.points,state.mult)),65,365,145,950);line(`${num(state.points)} alappont × ${state.mult}%`,70,423,34,600);const st=stats();const entries=[['Felismert Qubit',`${st.realHits} / ${st.realTotal}`],['Kiszúrt kamu',`${st.fakeHits} / ${st.fakeTotal}`],['Átlagos dátumeltérés',st.avg],['Teljesített kör',`${state.history.length} / ${state.deck.length}`]];entries.forEach(([label,value],i)=>{const x=70+(i%2)*550,y=480+Math.floor(i/2)*126;g.fillStyle='#c8c3b6';g.fillRect(x,y,510,2);line(label,x,y+34,25,500,'#5e625a');line(value,x,y+85,43,850);});g.fillStyle='#c8c3b6';g.fillRect(70,748,1060,2);line('Versenykód',70,785,23,500,'#5e625a');g.font='800 32px system-ui, sans-serif';g.fillStyle=ink;g.fillText(state.seed,70,830,1060);line('Dátum: '+formatTimestamp(state.finishedAt),70,908,27,600);const d=state.finishedAt;const date=[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');const a=document.createElement('a');a.download=`qubit-vagy-kamu-${date}.png`;a.href=c.toDataURL('image/png');a.click();$('copyStatus').textContent='A dátumozott eredménykép mentése elindult.';}
 $('infoBtn').onclick=()=>$('rules').showModal();$('closeRules').onclick=()=>$('rules').close();$('realBtn').onclick=()=>choose(false);$('fakeBtn').onclick=()=>choose(true);$('dateRange').oninput=updateDate;$('submitDate').onclick=submitDate;$('nextBtn').onclick=next;$('saveResult').onclick=saveResult;$('restart').onclick=()=>start(true);
-document.addEventListener('keydown',e=>{if($('rules').open||e.repeat||e.ctrlKey||e.altKey||e.metaKey||['INPUT','TEXTAREA'].includes(e.target.tagName))return;if(phase==='choose'&&e.key.toLowerCase()==='q')choose(false);else if(phase==='choose'&&e.key.toLowerCase()==='k')choose(true);});
+document.addEventListener('keydown',e=>{if($('topDialog').open||$('rules').open||e.repeat||e.ctrlKey||e.altKey||e.metaKey||['INPUT','TEXTAREA'].includes(e.target.tagName))return;if(phase==='choose'&&e.key.toLowerCase()==='q')choose(false);else if(phase==='choose'&&e.key.toLowerCase()==='k')choose(true);});
 // Csak a Game API kulcsot illeszd az idézőjelek közé!
 const LOOTLOCKER_GAME_KEY = "dev_30c6dacd9de84c84922b12e233dae326";
 const BOARD_KEY = "qubitkamu";
@@ -1936,10 +1945,18 @@ async function request(path,data,token){
   if(token)headers['x-session-token']=token;
   if(data)headers['Content-Type']='application/json';
   const res=await fetch('https://api.lootlocker.io/game/'+path,{
-    headers,method:data?'POST':'GET',body:JSON.stringify(data),signal:AbortSignal.timeout(15000)
+    headers,method:data?'POST':'GET',body:JSON.stringify(data),signal:globalThis.AbortSignal?.timeout?.(25000)
   });
-  if(!res.ok)throw Error('LootLocker '+res.status);
+  if(!res.ok){
+    const body=await res.json().catch(()=>({}));
+    if(/platform not enabled: guest/i.test(body?.error || ''))throw Error('guest-disabled');
+    throw Error('LootLocker '+res.status);
+  }
   return res.status===204?{}:res.json();
+}
+function rankError(err,fallback){
+  if(err.message==='guest-disabled')return 'A toplista vendégbelépése nincs engedélyezve a LootLockerben.';
+  return fallback+(/^LootLocker [0-9]+$/.test(err.message)?' ('+err.message+')':'');
 }
 async function guest(){
   const data={game_key:LOOTLOCKER_GAME_KEY.trim(),game_version:'1.4.0.0'};
@@ -1954,11 +1971,11 @@ async function leaderboard(entry){
   try{
     const token=await(session??=guest());
     const path='leaderboards/'+encodeURIComponent(BOARD_KEY);
-    if(entry)await request(path+'/submit',{
+    if(entry)return await request(path+'/submit',{
       member_id:entryId,score:Math.round(entry.score*10),metadata:JSON.stringify({nick:entry.nick})
     },token);
     const {items}=await request(path+'/list?count=50',undefined,token);
-    return items.map(item=>{
+    return (items ?? []).map(item=>{
       let nick='Névtelen';
       try{const n=JSON.parse(item.metadata).nick;if(typeof n==='string')nick=n.slice(0,20)}catch{}
       return {nick,score:item.score/10};
@@ -1975,13 +1992,28 @@ async function showRanking(){
   try {
     const rows=shared?await leaderboard():readLocal();
     if(id===viewId)renderRanking(rows);
-  }catch{if(id===viewId)$('rankingStatus').textContent='A toplista nem érhető el.'}
+  }catch(err){if(id===viewId)$('rankingStatus').textContent=rankError(err,'A toplista nem érhető el.')}
 }
-function renderRanking(rows){
-  $('leaders').replaceChildren();
+$('topBtn').onclick=()=>{ $('topDialog').showModal();refreshTop() };
+$('closeTop').onclick=()=>$('topDialog').close();
+$('reloadTop').onclick=refreshTop;
+async function refreshTop(){
+  const msg=$('topMessage');
+  $('reloadTop').disabled=true;
+  msg.textContent='Toplista betöltése…';
+  try{
+    const rows=shared?await leaderboard():readLocal();
+    renderRanking(rows,$('topRows'));
+    msg.textContent=rows.length?'A legjobb 50 eredmény':'Még nincs eredmény.';
+  }catch(err){
+    msg.textContent=rankError(err,'Nem sikerült frissíteni a toplistát.');
+  }finally{$('reloadTop').disabled=false}
+}
+function renderRanking(rows,list=$('leaders')){
+  list.replaceChildren();
   for(const row of rows){
     const li=document.createElement('li'),b=document.createElement('b');
-    b.textContent=num(row.score);li.append(b,row.nick);$('leaders').append(li);
+    b.textContent=num(row.score);li.append(b,row.nick);list.append(li);
   }
 }
 $('scoreForm').onsubmit=async e=>{
@@ -1992,18 +2024,27 @@ $('scoreForm').onsubmit=async e=>{
   $('submitScore').disabled=true;
   try {
     let rows;
-    if(shared) rows=await leaderboard({nick,score});
+    if(shared){
+      await leaderboard({nick,score});
+      if(id!==viewId)return;
+      $('rankingStatus').textContent='Eredmény mentve. A lista frissül…';
+      try{rows=await leaderboard()}
+      catch(err){
+        if(id===viewId)$('rankingStatus').textContent='Eredmény mentve. A lista frissítése nem sikerült. A kupával újra megnyithatod.';
+        return;
+      }
+    }
     else{
       rows=[...readLocal(),{nick,score}].sort((a,b)=>b.score-a.score).slice(0,50);
       localStorage.setItem(localKey,JSON.stringify(rows));
     }
     if(id!==viewId)return;
     renderRanking(rows);
-    $('rankingStatus').textContent=(shared?'Közös':'Helyi')+' toplista · A legjobb 50 eredmény látható.';
-  }catch{
+    $('rankingStatus').textContent='Eredmény mentve. '+(shared?'Közös':'Helyi')+' toplista · A legjobb 50 eredmény látható.';
+  }catch(err){
     if(id!==viewId)return;
     $('submitScore').disabled=false;
-    $('rankingStatus').textContent='Nem sikerült a mentés. Próbáld újra.';
+    $('rankingStatus').textContent=rankError(err,'Nem sikerült a mentés. Próbáld újra.');
   }
 };
 
