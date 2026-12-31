@@ -4,158 +4,1871 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>QUBIT vagy KAMU ?</title>
 <style>
-:root{--ink:#17201d;--paper:#f4efe4;--line:#c8c3b6;--green:#d4ea8c;--red:#f0a391;--muted:#5e625a}*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.5 system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background-image:repeating-linear-gradient(0deg,#00000002 0px,#00000002 1px,transparent 1px,transparent 4px)}main{max-width:780px;margin:auto;padding:25px 22px 40px}header{display:flex;justify-content:space-between;align-items:center;border-bottom:3px solid var(--ink);padding-bottom:12px;gap:12px}.brand{font-weight:950;letter-spacing:-.08em;font-size:33px;line-height:1}.brand small{font-size:12px;letter-spacing:.08em;font-weight:750;margin-left:12px;text-transform:uppercase}.edition{font-size:11px;text-align:right;font-weight:750;letter-spacing:.1em;text-transform:uppercase}h1{font-size:clamp(43px,9vw,83px);letter-spacing:-.075em;line-height:.96;margin:25px 0 15px;font-weight:950}h2{font-size:clamp(24px,5vw,36px);line-height:1.13;letter-spacing:-.035em;margin:8px 0}p{margin:10px 0}button,input{font:inherit}button{cursor:pointer;border:2px solid var(--ink);border-radius:0;padding:13px 15px;background:var(--ink);color:#fff;font-weight:800;box-shadow:3px 3px 0 #0002;transition:transform .12s,box-shadow .12s}button:hover{transform:translateY(-2px);box-shadow:3px 5px 0 #0003}button:active{transform:translateY(1px)}button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #2862bf;outline-offset:3px}button.secondary{color:var(--ink);background:transparent}button.real{background:var(--green);color:var(--ink)}button.fake{background:var(--red);color:var(--ink)}button.wide{width:100%}button:disabled{opacity:.5;cursor:default;transform:none}a{color:inherit;text-underline-offset:3px;font-weight:700}input[type=text]{min-width:0;width:100%;border:1.5px solid var(--ink);padding:10px 12px;background:#fff9;color:var(--ink);border-radius:0}label{font-weight:700;font-size:13px}small,.small{font-size:12px;color:var(--muted)}.kicker{font-size:11px;letter-spacing:.15em;font-weight:850;text-transform:uppercase}.lead{font-size:18px;max-width:640px}.rulebox{padding:16px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:22px 0}.rulebox p{margin:6px 0}.formrow{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0}.actions{display:flex;gap:10px;flex-wrap:wrap}.actions>button{flex:1}.stats{display:grid;grid-template-columns:repeat(3,1fr);margin:18px 0 8px;gap:12px}.stat{border-bottom:1px solid var(--line);padding-bottom:8px}.stat strong{display:block;font-size:clamp(25px,6vw,39px);line-height:1.15;letter-spacing:-.045em;font-variant-numeric:tabular-nums}.stat .kicker{letter-spacing:.08em}.progress{height:5px;background:#d8d2c5;margin:12px 0 20px}.progress div{height:100%;background:var(--ink);transition:width .2s}.clipping{position:relative;margin:26px 4px 27px;filter:drop-shadow(3px 7px 4px #0003);transform:rotate(var(--angle,-.7deg))}.scrap{background-color:var(--color,#f2d783);background-image:repeating-linear-gradient(3deg,transparent 0px,transparent 3px,#00000007 4px,transparent 5px),radial-gradient(ellipse at 30% 20%,#ffffff4d,transparent 70%);clip-path:polygon(0% 3%,2% 1%,4% 2.4%,6% .6%,8% 2.2%,11% 1%,14% 2.5%,17% .5%,20% 1.8%,24% .2%,28% 2%,31% .7%,34% 1.6%,38% .2%,42% 2.2%,46% .5%,50% 1.8%,54% .4%,58% 2%,62% .8%,66% 2%,70% .5%,74% 1.5%,78% .3%,82% 2%,86% .8%,90% 2%,94% .3%,97% 2%,100% 1%,99% 11%,100% 21%,98.8% 32%,100% 43%,99% 54%,100% 66%,99% 77%,100% 88%,99% 98%,96% 96%,93% 99%,90% 97%,86% 99%,82% 97%,78% 99.5%,74% 97%,70% 99%,66% 97%,62% 99%,58% 97.5%,54% 99.4%,50% 97%,46% 99%,42% 97%,38% 99.6%,34% 97.5%,30% 99%,26% 97%,22% 99.5%,18% 97%,14% 99%,10% 97%,6% 99%,3% 97%,0% 99%,1% 88%,0% 78%,1.3% 66%,0% 56%,1% 43%,0% 30%,1% 18%);padding:40px 32px;min-height:180px;display:flex;align-items:center;justify-content:center}.scrap .excerpt{font-family:Georgia,'Times New Roman',serif;font-size:clamp(24px,5.3vw,39px);font-weight:700;line-height:1.19;letter-spacing:-.025em;overflow-wrap:anywhere;margin:0;text-align:center}.scrap .excerpt.quote{font-weight:400;font-size:clamp(23px,4.7vw,34px)}.choicegrid{display:grid;grid-template-columns:1fr 1fr;gap:13px}.choicegrid button{font-size:24px;padding:17px 8px}.choicegrid small{display:block;color:inherit;font-weight:500;opacity:.8}.prompt{text-align:center;font-weight:750}.datebox,.reveal{border:2px solid var(--ink);padding:18px;background:#fff9;margin:14px 0}.datebox{text-align:center}.dateval{font-size:clamp(31px,7vw,47px);font-weight:900;letter-spacing:-.04em;margin:10px 0}.timeline{display:flex;justify-content:space-between;gap:4px;font-size:10px;color:var(--muted);font-variant-numeric:tabular-nums}.timeline span{position:relative;padding-top:8px}.timeline span:before{content:'';position:absolute;top:0;left:50%;height:5px;width:1px;background:var(--muted)}input[type=range]{width:100%;height:32px;accent-color:var(--ink);cursor:pointer}.datecontrols{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:12px 0}.datecontrols button{font-size:14px;padding:7px 12px}.reveal.good{border-left:9px solid #527b36}.reveal.bad{border-left:9px solid #aa423c}.resultnumber{font-size:clamp(64px,14vw,112px);font-weight:950;letter-spacing:-.08em;line-height:1.05}.resultgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:20px 0}.resultgrid div{border-top:1px solid var(--line);padding:8px 0}.resultgrid strong{display:block;font-size:24px}.history{font-size:14px}.history summary{cursor:pointer;font-weight:800;padding:12px 0}.history article{border-top:1px solid var(--line);padding:10px 0}.history article p{margin:4px 0}.status{min-height:22px;font-size:13px}footer{margin-top:30px;border-top:1px solid var(--line);padding-top:12px;color:var(--muted);font-size:12px} [hidden]{display:none!important}.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}@media(max-width:480px){main{padding:18px 14px 30px}.brand small{display:none}.scrap{padding:32px 22px}.formrow{grid-template-columns:1fr}.stats{gap:7px}.stat .kicker{font-size:10px}.datecontrols button{padding:7px 8px}.timeline span:nth-child(even){display:none}}@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+:root{--ink:#17201d;--paper:#f4efe4;--line:#c8c3b6;--green:#d4ea8c;--red:#f0a391;--muted:#5e625a}*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.5 system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background-image:repeating-linear-gradient(0deg,#00000002 0px,#00000002 1px,transparent 1px,transparent 4px)}main{max-width:780px;margin:auto;padding:25px 22px 40px}header{display:flex;justify-content:space-between;align-items:center;border-bottom:3px solid var(--ink);padding-bottom:12px;gap:12px}.brand{font-weight:950;letter-spacing:-.08em;font-size:33px;line-height:1}.brand small{font-size:12px;letter-spacing:.08em;font-weight:750;margin-left:12px;text-transform:uppercase}.edition{font-size:11px;text-align:right;font-weight:750;letter-spacing:.1em;text-transform:uppercase}h1{font-size:clamp(43px,9vw,83px);letter-spacing:-.075em;line-height:.96;margin:25px 0 15px;font-weight:950}h2{font-size:clamp(24px,5vw,36px);line-height:1.13;letter-spacing:-.035em;margin:8px 0}p{margin:10px 0}button,input{font:inherit}button{cursor:pointer;border:2px solid var(--ink);border-radius:0;padding:13px 15px;background:var(--ink);color:#fff;font-weight:800;box-shadow:3px 3px 0 #0002;transition:transform .12s,box-shadow .12s}button:hover{transform:translateY(-2px);box-shadow:3px 5px 0 #0003}button:active{transform:translateY(1px)}button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #2862bf;outline-offset:3px}button.secondary{color:var(--ink);background:transparent}button.real{background:var(--green);color:var(--ink)}button.fake{background:var(--red);color:var(--ink)}button.wide{width:100%}button:disabled{opacity:.5;cursor:default;transform:none}a{color:inherit;text-underline-offset:3px;font-weight:700}input[type=text]{min-width:0;width:100%;border:1.5px solid var(--ink);padding:10px 12px;background:#fff9;color:var(--ink);border-radius:0}label{font-weight:700;font-size:13px}small,.small{font-size:12px;color:var(--muted)}.kicker{font-size:11px;letter-spacing:.15em;font-weight:850;text-transform:uppercase}.lead{font-size:18px;max-width:640px}.rulebox{padding:16px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:22px 0}.rulebox p{margin:6px 0}.formrow{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0}.actions{display:flex;gap:10px;flex-wrap:wrap}.actions>button{flex:1}.stats{display:grid;grid-template-columns:repeat(3,1fr);margin:18px 0 8px;gap:12px}.stat{border-bottom:1px solid var(--line);padding-bottom:8px}.stat strong{display:block;font-size:clamp(25px,6vw,39px);line-height:1.15;letter-spacing:-.045em;font-variant-numeric:tabular-nums}.stat .kicker{letter-spacing:.08em}.progress{height:5px;background:#d8d2c5;margin:12px 0 20px}.progress div{height:100%;background:var(--ink);transition:width .2s}.clipping{position:relative;margin:44px 4px 45px;filter:drop-shadow(3px 7px 4px #0003);transform:rotate(var(--angle,-.7deg))}.scrap{background-color:var(--color,#f2d783);background-image:repeating-linear-gradient(3deg,transparent 0px,transparent 3px,#00000007 4px,transparent 5px),radial-gradient(ellipse at 30% 20%,#ffffff4d,transparent 70%);clip-path:polygon(0% 3%,2% 1%,4% 2.4%,6% .6%,8% 2.2%,11% 1%,14% 2.5%,17% .5%,20% 1.8%,24% .2%,28% 2%,31% .7%,34% 1.6%,38% .2%,42% 2.2%,46% .5%,50% 1.8%,54% .4%,58% 2%,62% .8%,66% 2%,70% .5%,74% 1.5%,78% .3%,82% 2%,86% .8%,90% 2%,94% .3%,97% 2%,100% 1%,99% 11%,100% 21%,98.8% 32%,100% 43%,99% 54%,100% 66%,99% 77%,100% 88%,99% 98%,96% 96%,93% 99%,90% 97%,86% 99%,82% 97%,78% 99.5%,74% 97%,70% 99%,66% 97%,62% 99%,58% 97.5%,54% 99.4%,50% 97%,46% 99%,42% 97%,38% 99.6%,34% 97.5%,30% 99%,26% 97%,22% 99.5%,18% 97%,14% 99%,10% 97%,6% 99%,3% 97%,0% 99%,1% 88%,0% 78%,1.3% 66%,0% 56%,1% 43%,0% 30%,1% 18%);padding:40px 32px;min-height:180px;display:flex;align-items:center;justify-content:center}.scrap .excerpt{font-family:Georgia,'Times New Roman',serif;font-size:clamp(24px,5.3vw,39px);font-weight:700;line-height:1.19;letter-spacing:-.025em;overflow-wrap:anywhere;margin:0;text-align:center}.scrap .excerpt.quote{font-weight:400;font-size:clamp(23px,4.7vw,34px)}.choicegrid{display:grid;grid-template-columns:1fr 1fr;gap:13px}.choicegrid button{font-size:24px;padding:17px 8px}.choicegrid small{display:block;color:inherit;font-weight:500;opacity:.8}.prompt{text-align:center;font-weight:750}.datebox,.reveal{border:2px solid var(--ink);padding:18px;background:#fff9;margin:14px 0}.datebox{text-align:center}.dateval{font-size:clamp(31px,7vw,47px);font-weight:900;letter-spacing:-.04em;margin:10px 0}.timeline{display:flex;justify-content:space-between;gap:4px;font-size:10px;color:var(--muted);font-variant-numeric:tabular-nums}.timeline span{position:relative;padding-top:8px}.timeline span:before{content:'';position:absolute;top:0;left:50%;height:5px;width:1px;background:var(--muted)}input[type=range]{width:100%;height:32px;accent-color:var(--ink);cursor:pointer}.datecontrols{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:12px 0}.datecontrols button{font-size:14px;padding:7px 12px}.reveal.good{border-left:9px solid #527b36}.reveal.bad{border-left:9px solid #aa423c}.resultnumber{font-size:clamp(64px,14vw,112px);font-weight:950;letter-spacing:-.08em;line-height:1.05}.resultgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:20px 0}.resultgrid div{border-top:1px solid var(--line);padding:8px 0}.resultgrid strong{display:block;font-size:24px}.history{font-size:14px}.history summary{cursor:pointer;font-weight:800;padding:12px 0}.history article{border-top:1px solid var(--line);padding:10px 0}.history article p{margin:4px 0}.status{min-height:22px;font-size:13px}footer{margin-top:30px;border-top:1px solid var(--line);padding-top:12px;color:var(--muted);font-size:12px} [hidden]{display:none!important}.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}@media(max-width:480px){main{padding:18px 14px 30px}.brand small{display:none}.scrap{padding:32px 22px}.formrow{grid-template-columns:1fr}.stats{gap:7px}.stat .kicker{font-size:10px}.datecontrols button{padding:7px 8px}.timeline span:nth-child(even){display:none}}@media(prefers-reduced-motion:reduce){*{transition:none!important}}
 
-.game-title{font-size:clamp(29px,7vw,56px);letter-spacing:-.065em;line-height:1;margin:0;font-weight:950;white-space:nowrap}.game-title span{font-weight:650;font-size:.78em;letter-spacing:-.05em}.info-button{border-radius:50%;width:32px;height:32px;padding:0;flex:none;font:italic 800 20px/1 Georgia,serif;background:transparent;color:var(--ink);box-shadow:none}.rules-head{display:flex;align-items:center;justify-content:space-between;gap:12px}.rules-head button{padding:1px 10px;font-size:25px;box-shadow:none}dialog{border:2px solid var(--ink);background:var(--paper);color:var(--ink);max-width: min(520px,calc(100% - 32px));padding:22px;box-shadow:6px 6px 0 #0003}dialog::backdrop{background:#17201d88}.mult-stat{position:relative;cursor:help}.mult-hint{position:absolute;top:calc(100% + 6px);left:50%;transform:translateX(-50%);width: min(250px,80vw);padding:11px 13px;background:var(--ink);color:white;box-shadow:2px 3px 0 #0003;font-size:13px;font-weight:500;line-height:1.4;z-index:5;visibility:hidden;opacity:0;transition:opacity .15s}.mult-stat:hover .mult-hint,.mult-stat:focus .mult-hint{visibility:visible;opacity:1}.correct-banner{display:inline-block;background:var(--green);color:var(--ink);font-weight:950;font-size:clamp(26px,5vw,36px);line-height:1.1;padding:7px 17px;margin:0 0 7px;transform:rotate(-1deg)}#submitDate{margin-top:20px}#resultDate{margin:0 0 18px}.reveal h2{margin-top:10px}.revealDetailsPoints{font-weight:850} 
+.game-title{font-size:clamp(29px,7vw,56px);letter-spacing:-.065em;line-height:1;margin:0;font-weight:950;white-space:nowrap}.game-title span{font-weight:650;font-size:.78em;letter-spacing:-.05em}.info-button{border-radius:50%;width:32px;height:32px;padding:0;flex:none;font:italic 800 20px/1 Georgia,serif;background:transparent;color:var(--ink);box-shadow:none}.rules-head{display:flex;align-items:center;justify-content:space-between;gap:12px}.rules-head button{padding:1px 10px;font-size:25px;box-shadow:none}dialog{border:2px solid var(--ink);background:var(--paper);color:var(--ink);max-width: min(520px,calc(100% - 32px));padding:22px;box-shadow:6px 6px 0 #0003}dialog::backdrop{background:#17201d88}.correct-banner{display:inline-block;background:var(--green);color:var(--ink);font-weight:950;font-size:clamp(26px,5vw,36px);line-height:1.1;padding:7px 17px;margin:0 0 7px;transform:rotate(-1deg)}#submitDate{margin-top:20px}#resultDate{margin:0 0 18px}.reveal h2{margin-top:10px}.revealDetailsPoints{font-weight:850} 
 
-header{display:grid;grid-template-columns:32px minmax(0,1fr) 32px;gap:8px;align-items:center;padding-bottom:12px}header .game-title{grid-column:2;text-align:center;justify-self:center;white-space:nowrap;font-family:Arial,Helvetica,sans-serif;font-weight:900;font-size:clamp(23px,6.6vw,51px);letter-spacing:.025em;line-height:1.12}header .game-title span{font-family:Georgia,serif;font-size:.74em;font-style:italic;letter-spacing:0;font-weight:500}header .info-button{grid-column:3;justify-self:end}.prompt{font-size:clamp(18px,3vw,23px);margin:0 0 15px;line-height:1.35}.stats{position:relative}.hint-stat{cursor:help;outline-offset:3px}.stat-hint{position:absolute;top:calc(100% + 6px);left:50%;transform:translateX(-50%);width:max-content;max-width:100%;padding:12px 15px;background:var(--ink);color:#fff;font-size:13px;font-weight:500;line-height:1.65;box-shadow:2px 3px 0 #0003;z-index:10;visibility:hidden;opacity:0;pointer-events:none;white-space:normal}.stat-hint span{display:block}.hint-stat:hover .stat-hint,.hint-stat:focus .stat-hint,.hint-stat:focus-within .stat-hint{visibility:visible;opacity:1}.stat .kicker{white-space:normal}.scrap{min-height:145px}.resultnumber{letter-spacing:-.04em}main{padding-bottom:18px}.reveal p:has(#source[hidden]){display:none}
-@media(max-height:780px){main{padding-top:16px;padding-bottom:14px}.stats{margin-top:12px}.progress{margin:8px 0 12px}.clipping{margin:15px 4px 17px}.scrap{padding:27px 28px;min-height:120px}.scrap .excerpt{font-size:clamp(23px,4.7vw,34px)}.scrap .excerpt.quote{font-size:clamp(21px,4.3vw,30px)}.datebox,.reveal{margin:9px 0 0;padding:13px}.dateval{margin:4px 0;font-size:36px}.datebox h2,.reveal h2{font-size:27px}.correct-banner{font-size:26px;margin:0 0 3px;padding:4px 12px}#submitDate{margin-top:10px}.choicegrid button{padding:12px 8px}.reveal p{margin:6px 0}.prompt{margin-bottom:11px}}
-@media(max-width:480px){header{grid-template-columns:25px minmax(0,1fr) 25px;gap:4px}header .info-button{width:25px;height:25px;font-size:17px}header .game-title{font-size:clamp(18px,6vw,29px);letter-spacing:.005em}.stat .kicker{font-size:10px;letter-spacing:0}.stat-hint{font-size:12px;max-width:100%}.scrap{padding:27px 22px}.datebox h2,.reveal h2{font-size:23px}}
+header{display:grid;grid-template-columns:32px minmax(0,1fr) 32px;gap:8px;align-items:center;padding-bottom:12px}header .game-title{grid-column:2;text-align:center;justify-self:center;white-space:nowrap;font-family:Arial,Helvetica,sans-serif;font-weight:900;font-size:clamp(23px,6.6vw,51px);letter-spacing:.025em;line-height:1.12}header .game-title span{font-family:Georgia,serif;font-size:.74em;font-style:italic;letter-spacing:0;font-weight:500}header .info-button{grid-column:3;justify-self:end}.prompt{font-size:clamp(18px,3vw,23px);margin:0 0 15px;line-height:1.35}.stats{position:relative}.stat .kicker{white-space:normal}.scrap{min-height:145px}.resultnumber{letter-spacing:-.04em}main{padding-bottom:18px}.reveal p:has(#source[hidden]){display:none}
+@media(max-height:780px){main{padding-top:16px;padding-bottom:14px}.stats{margin-top:12px}.progress{margin:8px 0 12px}.clipping{margin:28px 4px 30px}.scrap{padding:27px 28px;min-height:120px}.scrap .excerpt{font-size:clamp(23px,4.7vw,34px)}.scrap .excerpt.quote{font-size:clamp(21px,4.3vw,30px)}.datebox,.reveal{margin:9px 0 0;padding:13px}.dateval{margin:4px 0;font-size:36px}.datebox h2,.reveal h2{font-size:27px}.correct-banner{font-size:26px;margin:0 0 3px;padding:4px 12px}#submitDate{margin-top:10px}.choicegrid button{padding:12px 8px}.reveal p{margin:6px 0}.prompt{margin-bottom:11px}}
+@media(max-width:480px){header{grid-template-columns:25px minmax(0,1fr) 25px;gap:4px}header .info-button{width:25px;height:25px;font-size:17px}header .game-title{font-size:clamp(18px,6vw,29px);letter-spacing:.005em}.stat .kicker{font-size:10px;letter-spacing:0}.scrap{padding:27px 22px}.datebox h2,.reveal h2{font-size:23px}}
 
 
 .reveal p:has(#source:not([hidden])){margin-bottom:14px}
+
+.stats{z-index:3}
+
+
+
+
+
+.reveal.good,.reveal.bad{position:relative;border-left:0;padding-left:25px}
+.reveal::before{content:"";position:absolute;left:0;top:-2px;bottom:-2px;width:9px;background:#527b36}
+.reveal.bad::before{background:#aa423c}
+#ranking{margin-top:16px;border-top:1px solid var(--line);padding-top:12px}
+#ranking input{min-width:0;width:100%;font:inherit;background:#fff9;border:2px solid var(--ink);padding:10px}
+#ranking form{display:grid;grid-template-columns:1fr auto;gap:8px;margin:10px 0}
+#leaders li{padding:5px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+#leaders b{float:right}
+@media(max-width:600px){
+  .stats{grid-template-columns:1fr 1fr 1.22fr;gap:5px}
+  .stat .kicker{font-size:clamp(9px,2.6vw,11px);letter-spacing:0}
+
+  .stat strong{font-size:clamp(23px,6.6vw,32px)}
+  .scrap{padding:26px 19px}
+  .scrap .excerpt.quote{font-size:clamp(19px,5.3vw,24px)}
+  #dateRange{min-height:40px}
+  .actions>button{padding-inline:6px}
+}
+@media(max-width:600px){.clipping{margin:32px 4px 34px}}
 </style>
 </head>
 <body><main>
 <header><h1 class="game-title">QUBIT <span>vagy</span> KAMU ?</h1><button id="infoBtn" class="info-button" type="button" aria-label="Játékszabályok" title="Játékszabályok">i</button></header>
-<dialog id="rules" aria-labelledby="rulesTitle"><div class="rules-head"><h2 id="rulesTitle">Játékszabályok</h2><button id="closeRules" class="secondary" aria-label="Bezárás">×</button></div><p>Döntsd el, hogy a szöveg megjelent-e a Qubiten. Egy novella is lehet Qubit.</p><p>Ha felismerted a valódi szöveget, tippeld meg a megjelenés hónapját. A pontos hónap 50 pont, 1, 2 vagy 3 hónap eltérés 40, 30 vagy 20 pont. A véletlen dátumtipp cikkenként számított várható hibája 10 pontot ér. Három hónap és e határ között 20-ról 10-re, afölött a lehetséges legnagyobb eltérésig 10-ről 0-ra csökken a pontszám lineárisan.</p><p>A szorzó 100%-ról indul. A felismert kamu +10, a fel nem ismert kamu −10 százalékpont. A tévesen kamunak minősített Qubitért nem jár pont. Nulla szorzónál vége a játéknak.</p><p>A végső pontszám az alappont és a szorzó szorzata. A futam legfeljebb 24 körös. Minden körben egymástól függetlenül 50% eséllyel érkezik Qubit vagy kamu. Egy futamon belül nincs ismétlés.</p></dialog>
-<section id="game"><div class="stats"><div class="stat hint-stat" tabindex="0" aria-describedby="pointsHint"><div class="kicker">Alappont <span aria-hidden="true">ⓘ</span></div><strong id="points">0</strong><span id="pointsHint" class="stat-hint" role="tooltip"><span>Felismert Qubit: tippeld meg a hónapot!</span><span>A dátumtippért járó pontok összege.</span><span>Fel nem ismert Qubit: 0 pont.</span></span></div><div class="stat hint-stat" tabindex="0" aria-describedby="multHint"><div class="kicker">Szorzó <span aria-hidden="true">ⓘ</span></div><strong id="mult">100%</strong><span id="multHint" class="stat-hint" role="tooltip"><span>Felismert kamu: +10 százalékpont.</span><span>Fel nem ismert kamu: −10 százalékpont.</span><span>0%-nál vége a játéknak.</span></span></div><div class="stat hint-stat" tabindex="0" aria-describedby="totalHint"><div class="kicker">Összpontszám <span aria-hidden="true">ⓘ</span></div><strong id="total">0</strong><span id="totalHint" class="stat-hint" role="tooltip"><span>Összpontszám = alappont × szorzó.</span><span>24 kör: körönként 50% Qubit, 50% kamu.</span><span id="liveFormula"></span></span></div></div><div class="kicker" id="round"></div><div class="progress" role="progressbar" aria-label="Játék előrehaladása" aria-valuemin="0" aria-valuemax="24" aria-valuenow="0"><div id="progressFill"></div></div><div class="clipping" id="clipping"><div class="scrap" id="scrap"><p class="excerpt" id="excerpt"></p></div></div>
+<dialog id="rules" aria-labelledby="rulesTitle"><div class="rules-head"><h2 id="rulesTitle">Játékszabályok</h2><button id="closeRules" class="secondary" aria-label="Bezárás">×</button></div>
+<p>Döntsd el, hogy a szöveg megjelent-e a Qubiten, vagy kamu hír. Ha felismertél egy valódi Qubit-ről származó szöveget, akkor tippeld meg a megjelenés hónapját is.</p>
+<h3>Pontozás:</h3>
+<p>A kezdő alappont 10. A szorzó 100%-ról indul. A játék végén az összpontszám a kettő szorzata.</p>
+<p>A tévesen kamunak minősített Qubitért nem jár pont.</p>
+<p>A felismert kamu +10 százalékpont, a fel nem ismert kamu −10 százalékpont a szorzóhoz.</p>
+<p>Qubit cikk időpontjának tippelése esetén az alappontszámot növelhetjük. Egy hónapra pontos tipp +50 pontot ér, 1, 2 vagy 3 hónap eltérés rendre +40, +30 vagy +20 pont. Minden más esetben a véletlen tippek átlagos hibájához viszonyítunk. Három hónap és az átlagos hiba között 20-ról 10-re, az átlagos hiba fölött pedig a lehetséges legnagyobb eltérésig 10-ről 0-ra csökken a pontszám lineárisan.</p>
+<p>Nulla szorzónál vége a játéknak. A futam legfeljebb 17 körös. Minden körben egymástól függetlenül 50% eséllyel érkezik Qubit cikkből részlet vagy kamu.</p>
+</dialog>
+<section id="game"><div class="stats"><div class="stat"><div class="kicker">Alappont</div><strong id="points">10</strong></div><div class="stat"><div class="kicker">Szorzó</div><strong id="mult">100%</strong></div><div class="stat"><div class="kicker">Összpontszám</div><strong id="total">10</strong></div></div><div class="kicker" id="round"></div><div class="progress" role="progressbar" aria-label="Játék előrehaladása" aria-valuemin="0" aria-valuemax="17" aria-valuenow="0"><div id="progressFill"></div></div><div class="clipping" id="clipping"><div class="scrap" id="scrap"><p class="excerpt" id="excerpt"></p></div></div>
 <div id="choose"><p class="prompt">Megjelent a Qubiten?</p><div class="choicegrid"><button class="real" id="realBtn">Qubit<small>Q billentyű</small></button><button class="fake" id="fakeBtn">Kamu<small>K billentyű</small></button></div></div>
 <div id="dateStage" class="datebox" hidden><div class="correct-banner">Helyes!</div><h2>Tippeld meg, mikor jelent meg!</h2><div class="dateval" id="dateVal" aria-live="polite"></div><label class="sr-only" for="dateRange">Megjelenés hónapja</label><input id="dateRange" type="range" step="1"><div class="timeline" id="ticks"></div><button id="submitDate" class="wide">Ez a tippem</button></div>
 <div id="reveal" class="reveal" hidden aria-live="polite"><div class="kicker" id="revealLabel"></div><h2 id="revealTitle"></h2><p id="revealDetails"></p><p id="sourceMeta" class="small"></p><p><a id="source" target="_blank" rel="noopener noreferrer" hidden>Az eredeti cikk megnyitása ↗</a></p><button id="nextBtn" class="wide">Következő</button></div>
 </section>
-<section id="end" hidden><div id="resultCard"><div class="kicker" style="margin-top:22px" id="endLabel"></div><h2 id="endTitle"></h2><div class="resultnumber" id="finalScore"></div><p id="formula"></p><div class="resultgrid" id="resultGrid"></div><p class="small" id="resultDate"></p></div><div class="actions"><button id="saveResult">Képmentés (PNG)</button><button id="restart" class="secondary">Új játék</button></div><p class="status" id="copyStatus" aria-live="polite"></p><details class="history"><summary>Megoldások és eredeti cikkek</summary><div id="history"></div></details></section></main>
+<section id="end" hidden><div id="resultCard"><div class="kicker" style="margin-top:22px" id="endLabel"></div><h2 id="endTitle"></h2><div class="resultnumber" id="finalScore"></div><p id="formula"></p><div class="resultgrid" id="resultGrid"></div><p class="small" id="resultDate"></p></div><div class="actions"><button id="saveResult">Képmentés (PNG)</button><button id="restart" class="secondary">Új játék</button></div><p class="status" id="copyStatus" aria-live="polite"></p><section id="ranking">
+  <div class="kicker">Toplista</div>
+  <form id="scoreForm">
+    <input id="nick" aria-label="Becenév" placeholder="Beceneved" required maxlength="20" autocomplete="nickname" pattern=".*\S.*">
+    <button id="submitScore">Mentés</button>
+  </form>
+  <div id="rankingStatus" class="small" role="status"></div>
+  <ol id="leaders"></ol>
+</section>
+<details class="history"><summary>Megoldások és eredeti cikkek</summary><div id="history"></div></details></section></main>
 <script>
 'use strict';
 // =====================================================================
-// KÁRTYAADATBÁZIS — BŐVÍTÉS: másolj egy sort, adj egyedi azonosítót.
-// real(id, megjelenés: YYYY-MM-DD, URL, szerző, típus, pontos idézet)
-// fake(id, típus, saját kitalált szöveg)
-// Opcionális utolsó paraméter: 'start', 'end' vagy 'start end' — a kihagyás helye.
-// Típus: 'title' (cím), 'quote' (részlet). Mindkét típus mindkét pakliban.
-// A valódi szövegek rövid, szó szerinti idézetek. A dátum a közlés dátuma.
-// =====================================================================
-const real=(id,date,url,author,type,text,cut='')=>({id,isFake:false,date,url:'https://qubit.hu/'+url,author,type,text,cut});
-const fake=(id,type,text,cut='')=>({id,isFake:true,date:null,url:null,author:null,type,text,cut});
-const CARDS=[
-real('r01','2017-12-07','2017/12/07/aprobetu','Dragomán György','quote','Egyáltalán nem volt olyan fájdalommentes meghalni, mint ahogy azt annak idején az értékesítési ügynök állította.'),
-real('r02','2017-12-07','2017/12/07/tenyleg-okosabb-a-kutya-mint-a-macska','Rácz Johanna, Vajna Tamás','title','Tényleg okosabb a kutya, mint a macska?'),
-real('r03','2018-08-23','2018/08/23/a-mesterseges-intelligencia-egesz-nap-a-teve-elott-doglene-ha-hagynank-neki','Dippold Ádám','title','A mesterséges intelligencia egész nap a tévé előtt döglene, ha hagynánk neki'),
-real('r04','2018-09-06','2018/09/06/alig-vajtak-ki-a-permafrosztbol-a-40-ezer-eves-oscsikot-maris-nekiallnak-klonozni','Bodnár Zsolt','title','Alig vájták ki a permafrosztból a 40 ezer éves őscsikót, máris nekiállnak klónozni'),
-real('r05','2018-09-14','2018/09/14/on-vastagbeltukrozesert-belyeges-erekciovizsgalatert-es-a-kannibalizmus-dietetikajaert-jartak-a-2018-as-ignobel-dijak','Bodnár Zsolt','quote','Azoknak, akik megszurkálták a főnöküket jelképező vudubabát, nagyobb igazságérzetük volt, mint azoknak, akik nem szurkálták meg','end'),
-real('r06','2018-09-14','2018/09/14/a-sor-miatt-kezdett-foldet-muvelni-es-gabonat-termeszteni-az-emberiseg','Qubit.hu','title','A sör miatt kezdett földet művelni és gabonát termeszteni az emberiség – legalábbis a legújabb kutatás szerint'),
-real('r07','2019-09-05','2019/09/05/utoporges','Dragomán György','quote','Szakmailag felelősen napi három temetésnél többet egyszerűen nem lehet elvállalni, még kőszínházi múlttal sem','end'),
-real('r08','2019-09-05','2019/09/05/a-vegetarianusok-ritkabban-kapnak-szivrohamot-de-gyakrabban-sztrokot','Dippold Ádám','title','A vegetáriánusok ritkábban kapnak szívrohamot, de gyakrabban sztrókot'),
-real('r09','2018-09-06','2018/09/06/raszoltak-a-nasa-ra-hogy-kapja-ossze-magat-a-foldon-kivuli-elet-kutatasaban','Bodnár Zsolt','title','Rászóltak a NASA-ra, hogy kapja össze magát a Földön kívüli élet kutatásában'),
-real('r10','2018-08-23','2018/08/23/veteranok','Dragomán György','quote','Nem tudom, hogy tudja-e, hogy tudom, de ezzel mindenképpen megadom neki az esélyt, hogy fenntarthassuk a látszatot.'),
-real('r11','2020-05-07','2020/05/07/attoro-genetikai-kutatas-bizonyitja-hogy-az-elefant-igenis-kepes-berugni','Qubit.hu','title','Áttörő genetikai kutatás bizonyítja, hogy az elefánt igenis képes berúgni'),
-real('r12','2020-05-07','2020/05/07/india-harom-nagy-tengeri-rezervatumot-hoz-letre-az-egyik-kizarolag-az-uborkake','Dippold Ádám','title','India három nagy tengeri rezervátumot hoz létre, az egyik kizárólag az uborkáké'),
-real('r13','2020-02-26','2020/02/26/megvan-az-elso-olyan-allat-ami-nem-lelegzik','Qubit.hu','title','Megvan az első olyan állat, ami nem lélegzik'),
-real('r14','2020-10-15','2020/10/15/fat-olelo-tigris-nyelvevo-aszkarak-es-lancra-vert-makako-az-ev-legjobb-termeszetfotoin','Bodnár Zsolt','title','Fát ölelő tigris, nyelvevő ászkarák és láncra vert makákó az év legjobb természetfotóin'),
-real('r15','2020-03-06','2020/03/06/komplex-becsleseket-is-kepesek-elvegezni-a-hiperintelligens-uj-zelandi-keak','Dippold Ádám','title','Komplex becsléseket is képesek elvégezni a hiperintelligens új-zélandi keák'),
-real('r16','2021-03-12','2021/03/12/a-vilag-legbenabb-hordozhato-jatekkonzoljan-is-megnezheted-christopher-nolan-uj-filmjet','Hegyeshalmi Richárd','quote','Ezzel megvalósult az a technikai bravúr, hogy a végeredmény még a GBA 240*160 pixel felbontású kijelzőjén is homályosnak tűnik.'),
-real('r17','2022-10-03','2022/10/03/halalra-itelte-a-lidl-csokinyuszijait-a-svajci-legfelso-birosag','Bodnár Zsolt','title','Halálra ítélte a Lidl csokinyuszijait a svájci legfelső bíróság'),
-real('r18','2022-10-03','2022/10/03/esz-ventura-mennyi-ido-alatt-tudjak-kitalalni-sherlock-holmesek-moriarty-professzor-pin-kodjat','Gáspár Merse Előd','quote','Dr. Watson három másodperc alatt tud kipróbálni egy kombinációt.'),
-real('r19','2023-09-15','2023/09/15/zombi-pokok-orrszor-statisztika-es-a-tudomanyos-konyalas-itt-vannak-a-2023-as-ignobel-dijak','Vajna Tamás','quote','A döglött pókok zombiszerű újraélesztése vitte a mérnöki kategória díját.'),
-real('r20','2023-09-15','2023/09/15/fel-meter-magasra-ugrik-es-sajat-sulyanak-huszonketszereset-is-elbirja-ez-a-rovarszeru-minirobot','Qubit.hu','title','Fél méter magasra ugrik, és saját súlyának huszonkétszeresét is elbírja ez a rovarszerű minirobot'),
-real('r21','2024-09-13','2024/09/13/ignobelt-ert-az-az-ermedobalos-kutatas-aminek-ket-magyar-resztvevoje-is-volt','Dippold Ádám','quote','Az érmét az érvényes dobáshoz el kellett kapni, ha elpattan a pénz, az érvénytelen.'),
-real('r22','2024-09-13','2024/09/13/a-mai-fiatalok-mar-azt-sem-tudjak-hogy-mi-az-a-dugohuzo','Dippold Ádám','title','A mai fiatalok már azt sem tudják, hogy mi az a dugóhúzó'),
-real('r23','2025-10-30','2025/10/30/egy-lepessel-kozelebb-kerultunk-ahhoz-hogy-az-ember-a-vegbelen-keresztul-lelegezzen','Dippold Ádám','quote','az ember valóban alkalmas lehet rá, hogy a végbelén keresztül vegyen fel oxigént','start'),
-real('r24','2020-05-29','2020/05/29/itt-a-megdonthetetlen-bizonyitek-arra-hogy-a-mokus-egy-zseni','Qubit.hu','title','Itt a megdönthetetlen bizonyíték arra, hogy a mókus egy zseni'),
-real("r25","2019-12-05","2019/12/05/tajekoztato","Dragomán György","quote","Elrontott szavazólapokat nem áll módunkban másikra cserélni."),
-real("r26","2019-10-03","2019/10/03/huss","Dragomán György","quote","Utoljára kérdezem, miért vágta le Sümegi elvtárs fejét, illetve honnan szerezte a tűzkardot?"),
-real("r27","2019-09-19","2019/09/19/halalfiver","Dragomán György","quote","Nem szabadna a halálfivéremre gondolnom, semmi értelme, nem segít, mégis a halálfivéremre gondolok."),
-real("r28","2019-09-12","2019/09/12/labjegyzet","Dragomán György","quote","Napjainkra abban nagyjából megegyezett a tudományos konszenzus, hogy a N7321-es számú aszteroida valaha nikkel- és kobaltbánya lehetett","end"),
-real("r29","2020-08-30","2020/08/30/feldeci","Dragomán György","quote","A talicskát nézte, a talicskán fekvő, embriópózban gubbasztó, fényesen sugárzó testet."),
-real("r30","2018-11-08","2018/11/08/jovoszokonk","Dragomán György","quote","Jövőszökőnk csámcsogva eszi a sonkát."),
-real("r31","2018-11-08","2018/11/08/alig-fugg-oroklott-tulajdonsagainktol-hogy-meddig-elunk","Qubit.hu","title","Alig függ öröklött tulajdonságainktól, hogy meddig élünk"),
-real("r32","2018-12-20","2018/12/20/ezek-az-emberek-nem-leteznek-megis-fenykep-keszult-roluk","Dippold Ádám","title","Ezek az emberek nem léteznek, mégis fénykép készült róluk"),
-real("r33","2018-12-20","2018/12/20/ufot-lattak-kaliforniaban","Dippold Ádám","title","Ufót láttak Kaliforniában"),
-real("r34","2018-12-20","2018/12/20/egy-atlagos-amerikai-evi-1000-dollarert-lenne-hajlando-lemondani-a-facebookrol","Dippold Ádám","title","Egy átlagos amerikai évi 1000 dollárért lenne hajlandó lemondani a Facebookról"),
-real("r35","2018-12-20","2018/12/20/nem-feltetlenul-kornyezetkimelobbek-a-muanyag-karacsonyfak-de-kevesebb-koszt-csinalnak","Balázs Zsuzsanna","title","Nem feltétlenül környezetkímélőbbek a műanyag karácsonyfák, de kevesebb koszt csinálnak"),
-real("r36","2018-12-13","2018/12/13/penesz","Dragomán György","quote","Bizony-bizony, disznóhús sincsen már a jövőben."),
-real("r37","2018-12-13","2018/12/13/szintet-lepett-a-mesterseges-intelligencia-eloszor-tanult-meg-sakkozni-egy-ai-emberi-segitseg-nelkul","Bodnár Zsolt","title","Szintet lépett a mesterséges intelligencia: először tanult meg sakkozni egy AI emberi segítség nélkül"),
-real("r38","2019-12-30","2019/12/30/moszkvaban-nem-esett-ho-ezert-muhavat-hordanak-az-utcakra","Gara Tícia","title","Moszkvában nem esett hó, ezért műhavat hordanak az utcákra"),
-real("r39","2017-12-29","2017/12/29/androidos-okostelefonokat-is-gyartana-a-steve-jobs-az-apple-nem-talal-fogast-az-olasz-cegen","Bodnár Zsolt","title","Androidos okostelefonokat is gyártana a Steve Jobs nevű cég, és az Apple nem talál fogást az olaszokon"),
-real("r40","2017-12-29","2017/12/29/mi-az-a-kollokacio-es-hogyan-forditsa-a-gep-angolra-hogy-bakot-lo","Kálmán László","title","Mi az a kollokáció, és hogyan fordítsa a gép angolra, hogy „bakot lő”?"),
-real("r41","2018-05-03","2018/05/03/utod","Dragomán György","quote","Annyira részeg vagyok, hogy alig jut eszembe a házközponti rendszer titkos mestermondata, amit pedig pont ezekre az esetekre állítottam be."),
-real("r42","2019-09-14","2019/09/14/ki-mondta-hogy-a-tudosok-nem-szeretik-az-altesti-humort","Bodnár Zsolt","title","Ki mondta, hogy a tudósok nem szeretik az altesti humort?"),
-real("r43","2020-09-18","2020/09/18/ignobel-dijat-kaptak-a-sved-kutatok-akik-beheliumoztattak-egy-aligatort","Hegyeshalmi Richárd","title","Ignobel-díjat kaptak a svéd kutatók, akik behéliumoztattak egy aligátort"),
-real("r44","2021-08-31","2021/08/31/megdobaljak-a-nosteny-polipok-az-oket-zaklato-himeket","Qubit.hu","quote","Egy esetben például egy hím polip úgy reagált az elutasításra, hogy eldobott egy kagylót, és megváltoztatta a színét."),
-real("r45","2021-05-22","2021/05/22/milyen-lehet-polipnak-lenni","Bárdos Dániel","title","Milyen lehet polipnak lenni?"),
-real("r46","2022-09-16","2022/09/16/maja-beontesek-szekrekedeses-skorpiok-megvannak-az-idei-ignobel-dijazottjai","Dippold Ádám","title","Maja beöntések, székrekedéses skorpiók – megvannak az idei IgNobel díjazottjai"),
-real("r47","2021-09-10","2021/09/10/ignobel-dijat-ert-a-fejjel-lefele-logatott-rinoceroszok-vizsgalata","Qubit.hu","title","Ignobel-díjat ért a fejjel lefelé lógatott rinocéroszok vizsgálata"),
-real("r48","2023-10-03","2023/10/03/sikerult-megfejteni-hogyan-dorombolnak-a-macskak","Vajna Tamás","quote","a kipreparált gégék izomösszehúzódás nélkül is doromboló hangot adtak ki","start end"),
-real("r49","2024-07-03","2024/07/03/eletmento-beavatkozasokat-hajtanak-vegre-egymason-a-hangyak","Kun Zsuzsi","title","Életmentő beavatkozásokat hajtanak végre egymáson a hangyák"),
-real("r50","2023-12-22","2023/12/22/egy-uj-kutatas-szerint-sok-macska-apportiroz-de-csak-akkor-hozzak-vissza-a-jatekaikat-ha-kedvuk-van-hozza","Kun Zsuzsi","quote","Sokszor ők maguk kezdeményeznek, ellenkező esetben pedig mozdulni sem hajlandók."),
-real("r51","2025-09-19","2025/09/19/zebracsikos-marhak-reszeg-deneverek-es-pizzat-habzsolo-gyikok-kutatasaert-jartak-a-2025-os-ignobel-dijak","Bodnár Zsolt","title","Zebracsíkos marhák, részeg denevérek és pizzát habzsoló gyíkok kutatásáért jártak a 2025-ös Ignobel-díjak"),
-real("r52","2024-12-27","2024/12/27/kaprazatos-video-vilagit-ra-mire-kepes-egy-maroknyi-orult-hangya-es-mire-nem-kepes-az-ember","Qubit.hu","title","Káprázatos videó világít rá, mire képes egy maroknyi őrült hangya, és mire nem képes az ember"),
-// Kamu: saját szövegek, nincs valódi forrásuk vagy tulajdonított szerzőjük.
-fake('f01','title','A kávé illatától is gyorsabban másznak a csigák, de a koffein már nem segít rajtuk'),
-fake('f02','title','A városi galambok tájékozódását is megzavarja, ha áthelyezik az utcai hangszórókat'),
-fake('f03','quote','A robotfarkas sikerét jól mutatja, hogy a kísérlet végére a juhok már a kikapcsolt példánytól is tartottak.'),
-fake('f04','quote','A laborpatkányok a death metal után gyorsabban találták meg a kijáratot, de csak akkor, ha előtte megszokták a basszust.'),
-fake('f05','title','A polipok a gondozóik cipőjét is képesek felismerni, még akkor is, ha az emberek cipőt cserélnek'),
-fake('f06','quote','Az algoritmus végül úgy oldotta meg a feladatot, hogy a tesztelőprogram hibáját használta ki, és egyetlen lépést sem tett.'),
-fake('f07','title','Egy 19. századi kovászból sütött kenyérrel rekonstruálták a viktoriánus kori London pékségeinek illatát'),
-fake('f08','quote','A városban senki sem siet, mióta a gyalogátkelők előre jelzik, ki fogja megbánni, hogy átment.'),
-fake('f09','title','Nem a látványtól, hanem a hangjától rémülnek meg a hörcsögök, ha működésbe lép a porszívó'),
-fake('f10','quote','A virtuális ikertestvérem hétfőnként szabadságot vesz ki, és a szerződés szerint nekem kell helyettesítenem.'),
-fake('f11','title','Egy penészgombával működő metronóm pontosságát a kutatók a kenyérpirító bekapcsolásával tudták javítani'),
-fake('f12','title','Kiderült, miért nyávognak más hangmagasságon a macskák a lépcsőházban, mint a lakásban'),
-fake('f13','quote','A kutatók azután vonták ki a vizsgálatból a harmadik önkéntest, hogy kiderült, otthon rendszeresen gyakorolja a kanálhajlítást.'),
-fake('f14','title','Egy egyszerű kartondobozban is létrehozható a sarki fény színeit utánzó plazma'),
-fake('f15','quote','A kísérletben részt vevő varjak nagy része a harmadik napon már nem volt hajlandó a kisebb jutalomért dolgozni.'),
-fake('f16','title','Római kori cserépedények alján talált körkörös karcolásokból következtettek arra, hogy a kocsmárosok forgatással számolták a vendégek rendeléseit'),
-fake('f17','quote','Az emlékek törlése olcsóbb lett, mint a tárolásuk, de a hétvégi élményeimre még három év hűségidő van hátra.'),
-fake('f18','title','A hangyák a lejtős terepen rövidebb útvonalakat választanak, ha a táplálékot lefelé kell szállítaniuk'),
-fake('f19','quote','A kutatócsoportnak végül külön etogramot kellett kidolgoznia a kecskék kamerába nézésének osztályozására.'),
-fake('f20','title','Japán mérnökök olyan esernyőt fejlesztettek, amely a szél energiájából jelzi a közelgő záport'),
-fake('f21','title','A kora középkori kódexek betűhibáiból azt is ki lehet következtetni, milyen hideg volt a másolóműhelyben'),
-fake('f22','quote','A díjazottak több mint négyezer eltérő alakú tésztadarabot főztek meg, mielőtt sikerült megállapodniuk a megfelelő roppanás definíciójában.'),
-fake('f23','title','A kutatók szerint a szobanövények mellett használt ventilátorok befolyásolják a levelek szimmetriáját'),
-fake('f24','quote','A szimulációban a Hold túloldalára telepített város lakói között a földkelte hiánya okozta a legtöbb nézeteltérést.'),
-fake("f25","title","A patkányok a labirintusban annak a társuknak a szagnyomát is követik, amelyik korábban eltévedt"),
-fake("f26","quote","Az egyetlen példány, amelyik egyáltalán nem mutatott érdeklődést a tükör iránt, rendszeresen az üveg mögött kereste a táplálékot."),
-fake("f27","title","Megmérték, milyen messziről képesek a méhek megkülönböztetni a frissen festett épületeket"),
-fake("f28","quote","a kontrollcsoport tagjai rendre elfelejtették, hogy a másik szobában is van egy óra","start end"),
-fake("f29","title","A régészek szerint az ókori rómaiak a borosamforák megkopogtatásával ellenőrizhették azok tartalmát"),
-fake("f30","quote","Mire megjött a második emlékeztető, a személyes asszisztensem már le is mondta az összes találkozómat a következő életemben."),
-fake("f31","title","Egy brit kutatócsoport szerint a rosszul záródó ablakok hangja is hozzájárulhat a városi madarak énekének változásához"),
-fake("f32","quote","A hangyák eleinte a piros korongokat részesítették előnyben, később viszont az áthelyezés gyakorisága bizonyult döntőnek."),
-fake("f33","title","A makákók a kísérletben a műanyag érméket csak akkor fogadták el jutalomért cserébe, ha előzőleg egy társuk előtt megcsörgették őket"),
-fake("f34","quote","Nem az a kérdés, hogy a másolat tudja-e, hogy másolat, hanem hogy melyik példány kapja meg az eredeti lakáskulcsát."),
-fake("f35","title","Középkori kéziratok margóján talált tintapacákból következtetnek a másolók jobb- vagy balkezességére"),
-fake("f36","quote","A kísérlethez használt dobozokat minden reggel át kellett rendezni, mert a varjak megtanulták a gondozók útvonalát."),
-fake("f37","title","Egyes mohafajok a városi rezgések alapján is képesek módosítani a növekedésük irányát"),
-fake("f38","quote","A mérés végére a robot már nem próbálta felismerni az arcokat, ehelyett a hozzájuk tartozó árnyékokat követte."),
-fake("f39","title","A római kori érmék kopásából megbecsülték, milyen gyakran számolták át a katonák a zsoldjukat"),
-fake("f40","quote","a legnagyobb különbség nem a két csoport eredményei, hanem a hibás válaszok időzítése között mutatkozott","start end"),
-fake("f41","title","A zebrapintyek énekét az is befolyásolja, hogy a közelben hány különböző típusú mesterséges fényforrás működik"),
-fake("f42","quote","A szomszédom újabban nem köszön vissza, amióta a biztosítója közölte vele, hogy a társas érintkezései meghaladták a havi keretét."),
-fake("f43","title","A kutatók szerint a szélben egymásnak ütődő nádszálak hangját a békák párválasztáskor is figyelembe veszik"),
-fake("f44","quote","Az első három próbálkozásnál a majmok a nagyobb tárgyat választották, a negyediknél azonban az üres helyet is jutalomként értelmezték."),
-fake("f45","title","Kiderült, hogyan befolyásolja a jégkocka alakja a pohárból érkező hangok frekvenciáját"),
-fake("f46","quote","Az óra nem késett, csak a lakásban tartózkodók biológiai idejéhez igazították a kijelzőjét."),
-fake("f47","title","Az első gőzmozdonyok füstjének összetételét korabeli könyvek lapjaiból rekonstruálták"),
-fake("f48","quote","a kisebb termetű egyedek több alkalommal is visszatértek az üres etetőhöz, mint nagyobb fajtársaik","start end"),
-fake("f49","title","A szarkák a visszaverődő fény alapján is különbséget tesznek a természetes és a mesterséges tárgyak között"),
-fake("f50","quote","A bizottság szerint a tanulmány legfőbb újdonsága az volt, hogy a résztvevőknek ezúttal nem kellett cipőt cserélniük."),
-fake("f51","title","A marsi talajjal végzett kísérletben a retek gyökere érzékenyebbnek bizonyult a hőingadozásra, mint a levele"),
-fake("f52","quote","A múzeum csak azt nem tudta eldönteni, hogy az állandó kiállításra az eredeti szék kerüljön, vagy az a háromdimenziós másolat, amelyen a szerző ténylegesen ült."),
-fake("f53","title","Mesterséges intelligenciával azonosították a középkori harangok öntőformáinak apró hibáit"),
-fake("f54","quote","A csoport tagjai a teszt során nem láthatták egymást, de az előző résztvevő lépéseit hallották."),
-fake("f55","title","A papagájok könnyebben megtanulják a szavakat, ha a beszélő közben eltérő alakú tárgyakat mozgat"),
-fake("f56","quote","A kutatók egy idő után már nem tudták megkülönböztetni a kísérleti és a spontán módon kialakult sorban állást."),
-fake("f57","title","Egy új matematikai modell szerint a lyukas zoknik párban történő eltűnését a mosógép töltöttsége magyarázza"),
-fake("f58","quote","az adatokból nem derült ki, hogy a csoportosulás a meleg víznek vagy a medence falán megjelenő mintázatnak volt köszönhető.","start "),
-fake("f59","title","A denevérek egy mesterséges barlangban előnyben részesítették azokat a pihenőhelyeket, amelyekről visszhangzott a szomszédos etetőhely hangja"),
-fake("f60","quote","Az ügyfélszolgálat azt mondta, hogy az elfelejtett jelszó visszaállítása nem tartozik bele a posztumusz előfizetésembe."),
-];
+// KÁRTYAADATBÁZIS
+// Bővítéskor másolj egy teljes blokkot, és adj neki új id-t.
+// type: title = cím, quote = részlet. A cut jelöli a kihagyást (start, end, start end).
+// A dátum formátuma ÉÉÉÉ-HH-NN. A valódi lapokhoz teljes cikklink tartozik.
+const CARDS = [
+  // VALÓDI QUBIT-CIKKEK
+  {
+    id: "r01",
+    isFake: false,
+    type: "quote",
+    text: "Egyáltalán nem volt olyan fájdalommentes meghalni, mint ahogy azt annak idején az értékesítési ügynök állította.",
+    cut: "",
+    date: "2017-12-07",
+    author: "Dragomán György",
+    url: "https://qubit.hu/2017/12/07/aprobetu"
+  },
+
+  {
+    id: "r02",
+    isFake: false,
+    type: "title",
+    text: "Tényleg okosabb a kutya, mint a macska?",
+    cut: "",
+    date: "2017-12-07",
+    author: "Rácz Johanna, Vajna Tamás",
+    url: "https://qubit.hu/2017/12/07/tenyleg-okosabb-a-kutya-mint-a-macska"
+  },
+
+  {
+    id: "r03",
+    isFake: false,
+    type: "title",
+    text: "A mesterséges intelligencia egész nap a tévé előtt döglene, ha hagynánk neki",
+    cut: "",
+    date: "2018-08-23",
+    author: "Dippold Ádám",
+    url: "https://qubit.hu/2018/08/23/a-mesterseges-intelligencia-egesz-nap-a-teve-elott-doglene-ha-hagynank-neki"
+  },
+
+  {
+    id: "r04",
+    isFake: false,
+    type: "title",
+    text: "Alig vájták ki a permafrosztból a 40 ezer éves őscsikót, máris nekiállnak klónozni",
+    cut: "",
+    date: "2018-09-06",
+    author: "Bodnár Zsolt",
+    url: "https://qubit.hu/2018/09/06/alig-vajtak-ki-a-permafrosztbol-a-40-ezer-eves-oscsikot-maris-nekiallnak-klonozni"
+  },
+
+  {
+    id: "r05",
+    isFake: false,
+    type: "quote",
+    text: "Azoknak, akik megszurkálták a főnöküket jelképező vudubabát, nagyobb igazságérzetük volt, mint azoknak, akik nem szurkálták meg",
+    cut: "end",
+    date: "2018-09-14",
+    author: "Bodnár Zsolt",
+    url: "https://qubit.hu/2018/09/14/on-vastagbeltukrozesert-belyeges-erekciovizsgalatert-es-a-kannibalizmus-dietetikajaert-jartak-a-2018-as-ignobel-dijak"
+  },
+
+  {
+    id: "r06",
+    isFake: false,
+    type: "title",
+    text: "A sör miatt kezdett földet művelni és gabonát termeszteni az emberiség – legalábbis a legújabb kutatás szerint",
+    cut: "",
+    date: "2018-09-14",
+    author: "Qubit.hu",
+    url: "https://qubit.hu/2018/09/14/a-sor-miatt-kezdett-foldet-muvelni-es-gabonat-termeszteni-az-emberiseg"
+  },
+
+  {
+    id: "r07",
+    isFake: false,
+    type: "quote",
+    text: "Szakmailag felelősen napi három temetésnél többet egyszerűen nem lehet elvállalni, még kőszínházi múlttal sem",
+    cut: "end",
+    date: "2019-09-05",
+    author: "Dragomán György",
+    url: "https://qubit.hu/2019/09/05/utoporges"
+  },
+
+  {
+    id: "r08",
+    isFake: false,
+    type: "title",
+    text: "A vegetáriánusok ritkábban kapnak szívrohamot, de gyakrabban sztrókot",
+    cut: "",
+    date: "2019-09-05",
+    author: "Dippold Ádám",
+    url: "https://qubit.hu/2019/09/05/a-vegetarianusok-ritkabban-kapnak-szivrohamot-de-gyakrabban-sztrokot"
+  },
+
+  {
+    id: "r09",
+    isFake: false,
+    type: "title",
+    text: "Rászóltak a NASA-ra, hogy kapja össze magát a Földön kívüli élet kutatásában",
+    cut: "",
+    date: "2018-09-06",
+    author: "Bodnár Zsolt",
+    url: "https://qubit.hu/2018/09/06/raszoltak-a-nasa-ra-hogy-kapja-ossze-magat-a-foldon-kivuli-elet-kutatasaban"
+  },
+
+  {
+    id: "r10",
+    isFake: false,
+    type: "quote",
+    text: "Nem tudom, hogy tudja-e, hogy tudom, de ezzel mindenképpen megadom neki az esélyt, hogy fenntarthassuk a látszatot.",
+    cut: "",
+    date: "2018-08-23",
+    author: "Dragomán György",
+    url: "https://qubit.hu/2018/08/23/veteranok"
+  },
+
+  {
+    id: "r11",
+    isFake: false,
+    type: "title",
+    text: "Áttörő genetikai kutatás bizonyítja, hogy az elefánt igenis képes berúgni",
+    cut: "",
+    date: "2020-05-07",
+    author: "Qubit.hu",
+    url: "https://qubit.hu/2020/05/07/attoro-genetikai-kutatas-bizonyitja-hogy-az-elefant-igenis-kepes-berugni"
+  },
+
+  {
+    id: "r12",
+    isFake: false,
+    type: "title",
+    text: "India három nagy tengeri rezervátumot hoz létre, az egyik kizárólag az uborkáké",
+    cut: "",
+    date: "2020-05-07",
+    author: "Dippold Ádám",
+    url: "https://qubit.hu/2020/05/07/india-harom-nagy-tengeri-rezervatumot-hoz-letre-az-egyik-kizarolag-az-uborkake"
+  },
+
+  {
+    id: "r13",
+    isFake: false,
+    type: "title",
+    text: "Megvan az első olyan állat, ami nem lélegzik",
+    cut: "",
+    date: "2020-02-26",
+    author: "Qubit.hu",
+    url: "https://qubit.hu/2020/02/26/megvan-az-elso-olyan-allat-ami-nem-lelegzik"
+  },
+
+  {
+    id: "r14",
+    isFake: false,
+    type: "title",
+    text: "Fát ölelő tigris, nyelvevő ászkarák és láncra vert makákó az év legjobb természetfotóin",
+    cut: "",
+    date: "2020-10-15",
+    author: "Bodnár Zsolt",
+    url: "https://qubit.hu/2020/10/15/fat-olelo-tigris-nyelvevo-aszkarak-es-lancra-vert-makako-az-ev-legjobb-termeszetfotoin"
+  },
+
+  {
+    id: "r15",
+    isFake: false,
+    type: "title",
+    text: "Komplex becsléseket is képesek elvégezni a hiperintelligens új-zélandi keák",
+    cut: "",
+    date: "2020-03-06",
+    author: "Dippold Ádám",
+    url: "https://qubit.hu/2020/03/06/komplex-becsleseket-is-kepesek-elvegezni-a-hiperintelligens-uj-zelandi-keak"
+  },
+
+  {
+    id: "r16",
+    isFake: false,
+    type: "quote",
+    text: "Ezzel megvalósult az a technikai bravúr, hogy a végeredmény még a GBA 240*160 pixel felbontású kijelzőjén is homályosnak tűnik.",
+    cut: "",
+    date: "2021-03-12",
+    author: "Hegyeshalmi Richárd",
+    url: "https://qubit.hu/2021/03/12/a-vilag-legbenabb-hordozhato-jatekkonzoljan-is-megnezheted-christopher-nolan-uj-filmjet"
+  },
+
+  {
+    id: "r17",
+    isFake: false,
+    type: "title",
+    text: "Halálra ítélte a Lidl csokinyuszijait a svájci legfelső bíróság",
+    cut: "",
+    date: "2022-10-03",
+    author: "Bodnár Zsolt",
+    url: "https://qubit.hu/2022/10/03/halalra-itelte-a-lidl-csokinyuszijait-a-svajci-legfelso-birosag"
+  },
+
+  {
+    id: "r18",
+    isFake: false,
+    type: "quote",
+    text: "Dr. Watson három másodperc alatt tud kipróbálni egy kombinációt.",
+    cut: "",
+    date: "2022-10-03",
+    author: "Gáspár Merse Előd",
+    url: "https://qubit.hu/2022/10/03/esz-ventura-mennyi-ido-alatt-tudjak-kitalalni-sherlock-holmesek-moriarty-professzor-pin-kodjat"
+  },
+
+  {
+    id: "r19",
+    isFake: false,
+    type: "quote",
+    text: "A döglött pókok zombiszerű újraélesztése vitte a mérnöki kategória díját.",
+    cut: "",
+    date: "2023-09-15",
+    author: "Vajna Tamás",
+    url: "https://qubit.hu/2023/09/15/zombi-pokok-orrszor-statisztika-es-a-tudomanyos-konyalas-itt-vannak-a-2023-as-ignobel-dijak"
+  },
+
+  {
+    id: "r20",
+    isFake: false,
+    type: "title",
+    text: "Fél méter magasra ugrik, és saját súlyának huszonkétszeresét is elbírja ez a rovarszerű minirobot",
+    cut: "",
+    date: "2023-09-15",
+    author: "Qubit.hu",
+    url: "https://qubit.hu/2023/09/15/fel-meter-magasra-ugrik-es-sajat-sulyanak-huszonketszereset-is-elbirja-ez-a-rovarszeru-minirobot"
+  },
+
+  {
+    id: "r21",
+    isFake: false,
+    type: "quote",
+    text: "Az érmét az érvényes dobáshoz el kellett kapni, ha elpattan a pénz, az érvénytelen.",
+    cut: "",
+    date: "2024-09-13",
+    author: "Dippold Ádám",
+    url: "https://qubit.hu/2024/09/13/ignobelt-ert-az-az-ermedobalos-kutatas-aminek-ket-magyar-resztvevoje-is-volt"
+  },
+
+  {
+    id: "r22",
+    isFake: false,
+    type: "title",
+    text: "A mai fiatalok már azt sem tudják, hogy mi az a dugóhúzó",
+    cut: "",
+    date: "2024-09-13",
+    author: "Dippold Ádám",
+    url: "https://qubit.hu/2024/09/13/a-mai-fiatalok-mar-azt-sem-tudjak-hogy-mi-az-a-dugohuzo"
+  },
+
+  {
+    id: "r23",
+    isFake: false,
+    type: "quote",
+    text: "az ember valóban alkalmas lehet rá, hogy a végbelén keresztül vegyen fel oxigént",
+    cut: "start",
+    date: "2025-10-30",
+    author: "Dippold Ádám",
+    url: "https://qubit.hu/2025/10/30/egy-lepessel-kozelebb-kerultunk-ahhoz-hogy-az-ember-a-vegbelen-keresztul-lelegezzen"
+  },
+
+  {
+    id: "r24",
+    isFake: false,
+    type: "title",
+    text: "Itt a megdönthetetlen bizonyíték arra, hogy a mókus egy zseni",
+    cut: "",
+    date: "2020-05-29",
+    author: "Qubit.hu",
+    url: "https://qubit.hu/2020/05/29/itt-a-megdonthetetlen-bizonyitek-arra-hogy-a-mokus-egy-zseni"
+  },
+
+  {
+    id: "r25",
+    isFake: false,
+    type: "quote",
+    text: "Elrontott szavazólapokat nem áll módunkban másikra cserélni.",
+    cut: "",
+    date: "2019-12-05",
+    author: "Dragomán György",
+    url: "https://qubit.hu/2019/12/05/tajekoztato"
+  },
+
+  {
+    id: "r26",
+    isFake: false,
+    type: "quote",
+    text: "Utoljára kérdezem, miért vágta le Sümegi elvtárs fejét, illetve honnan szerezte a tűzkardot?",
+    cut: "",
+    date: "2019-10-03",
+    author: "Dragomán György",
+    url: "https://qubit.hu/2019/10/03/huss"
+  },
+
+  {
+    id: "r27",
+    isFake: false,
+    type: "quote",
+    text: "Nem szabadna a halálfivéremre gondolnom, semmi értelme, nem segít, mégis a halálfivéremre gondolok.",
+    cut: "",
+    date: "2019-09-19",
+    author: "Dragomán György",
+    url: "https://qubit.hu/2019/09/19/halalfiver"
+  },
+
+  {
+    id: "r28",
+    isFake: false,
+    type: "quote",
+    text: "Napjainkra abban nagyjából megegyezett a tudományos konszenzus, hogy a N7321-es számú aszteroida valaha nikkel- és kobaltbánya lehetett",
+    cut: "end",
+    date: "2019-09-12",
+    author: "Dragomán György",
+    url: "https://qubit.hu/2019/09/12/labjegyzet"
+  },
+
+  {
+    id: "r29",
+    isFake: false,
+    type: "quote",
+    text: "A talicskát nézte, a talicskán fekvő, embriópózban gubbasztó, fényesen sugárzó testet.",
+    cut: "",
+    date: "2020-08-30",
+    author: "Dragomán György",
+    url: "https://qubit.hu/2020/08/30/feldeci"
+  },
+
+  {
+    id: "r30",
+    isFake: false,
+    type: "quote",
+    text: "Jövőszökőnk csámcsogva eszi a sonkát.",
+    cut: "",
+    date: "2018-11-08",
+    author: "Dragomán György",
+    url: "https://qubit.hu/2018/11/08/jovoszokonk"
+  },
+
+  {
+    id: "r31",
+    isFake: false,
+    type: "title",
+    text: "Alig függ öröklött tulajdonságainktól, hogy meddig élünk",
+    cut: "",
+    date: "2018-11-08",
+    author: "Qubit.hu",
+    url: "https://qubit.hu/2018/11/08/alig-fugg-oroklott-tulajdonsagainktol-hogy-meddig-elunk"
+  },
+
+  {
+    id: "r32",
+    isFake: false,
+    type: "title",
+    text: "Ezek az emberek nem léteznek, mégis fénykép készült róluk",
+    cut: "",
+    date: "2018-12-20",
+    author: "Dippold Ádám",
+    url: "https://qubit.hu/2018/12/20/ezek-az-emberek-nem-leteznek-megis-fenykep-keszult-roluk"
+  },
+
+  {
+    id: "r33",
+    isFake: false,
+    type: "title",
+    text: "Ufót láttak Kaliforniában",
+    cut: "",
+    date: "2018-12-20",
+    author: "Dippold Ádám",
+    url: "https://qubit.hu/2018/12/20/ufot-lattak-kaliforniaban"
+  },
+
+  {
+    id: "r34",
+    isFake: false,
+    type: "title",
+    text: "Egy átlagos amerikai évi 1000 dollárért lenne hajlandó lemondani a Facebookról",
+    cut: "",
+    date: "2018-12-20",
+    author: "Dippold Ádám",
+    url: "https://qubit.hu/2018/12/20/egy-atlagos-amerikai-evi-1000-dollarert-lenne-hajlando-lemondani-a-facebookrol"
+  },
+
+  {
+    id: "r35",
+    isFake: false,
+    type: "title",
+    text: "Nem feltétlenül környezetkímélőbbek a műanyag karácsonyfák, de kevesebb koszt csinálnak",
+    cut: "",
+    date: "2018-12-20",
+    author: "Balázs Zsuzsanna",
+    url: "https://qubit.hu/2018/12/20/nem-feltetlenul-kornyezetkimelobbek-a-muanyag-karacsonyfak-de-kevesebb-koszt-csinalnak"
+  },
+
+  {
+    id: "r36",
+    isFake: false,
+    type: "quote",
+    text: "Bizony-bizony, disznóhús sincsen már a jövőben.",
+    cut: "",
+    date: "2018-12-13",
+    author: "Dragomán György",
+    url: "https://qubit.hu/2018/12/13/penesz"
+  },
+
+  {
+    id: "r37",
+    isFake: false,
+    type: "title",
+    text: "Szintet lépett a mesterséges intelligencia: először tanult meg sakkozni egy AI emberi segítség nélkül",
+    cut: "",
+    date: "2018-12-13",
+    author: "Bodnár Zsolt",
+    url: "https://qubit.hu/2018/12/13/szintet-lepett-a-mesterseges-intelligencia-eloszor-tanult-meg-sakkozni-egy-ai-emberi-segitseg-nelkul"
+  },
+
+  {
+    id: "r38",
+    isFake: false,
+    type: "title",
+    text: "Moszkvában nem esett hó, ezért műhavat hordanak az utcákra",
+    cut: "",
+    date: "2019-12-30",
+    author: "Gara Tícia",
+    url: "https://qubit.hu/2019/12/30/moszkvaban-nem-esett-ho-ezert-muhavat-hordanak-az-utcakra"
+  },
+
+  {
+    id: "r39",
+    isFake: false,
+    type: "title",
+    text: "Androidos okostelefonokat is gyártana a Steve Jobs nevű cég, és az Apple nem talál fogást az olaszokon",
+    cut: "",
+    date: "2017-12-29",
+    author: "Bodnár Zsolt",
+    url: "https://qubit.hu/2017/12/29/androidos-okostelefonokat-is-gyartana-a-steve-jobs-az-apple-nem-talal-fogast-az-olasz-cegen"
+  },
+
+  {
+    id: "r40",
+    isFake: false,
+    type: "title",
+    text: "Mi az a kollokáció, és hogyan fordítsa a gép angolra, hogy „bakot lő”?",
+    cut: "",
+    date: "2017-12-29",
+    author: "Kálmán László",
+    url: "https://qubit.hu/2017/12/29/mi-az-a-kollokacio-es-hogyan-forditsa-a-gep-angolra-hogy-bakot-lo"
+  },
+
+  {
+    id: "r41",
+    isFake: false,
+    type: "quote",
+    text: "Annyira részeg vagyok, hogy alig jut eszembe a házközponti rendszer titkos mestermondata, amit pedig pont ezekre az esetekre állítottam be.",
+    cut: "",
+    date: "2018-05-03",
+    author: "Dragomán György",
+    url: "https://qubit.hu/2018/05/03/utod"
+  },
+
+  {
+    id: "r42",
+    isFake: false,
+    type: "title",
+    text: "Ki mondta, hogy a tudósok nem szeretik az altesti humort?",
+    cut: "",
+    date: "2019-09-14",
+    author: "Bodnár Zsolt",
+    url: "https://qubit.hu/2019/09/14/ki-mondta-hogy-a-tudosok-nem-szeretik-az-altesti-humort"
+  },
+
+  {
+    id: "r43",
+    isFake: false,
+    type: "title",
+    text: "Ignobel-díjat kaptak a svéd kutatók, akik behéliumoztattak egy aligátort",
+    cut: "",
+    date: "2020-09-18",
+    author: "Hegyeshalmi Richárd",
+    url: "https://qubit.hu/2020/09/18/ignobel-dijat-kaptak-a-sved-kutatok-akik-beheliumoztattak-egy-aligatort"
+  },
+
+  {
+    id: "r44",
+    isFake: false,
+    type: "quote",
+    text: "Egy esetben például egy hím polip úgy reagált az elutasításra, hogy eldobott egy kagylót, és megváltoztatta a színét.",
+    cut: "",
+    date: "2021-08-31",
+    author: "Qubit.hu",
+    url: "https://qubit.hu/2021/08/31/megdobaljak-a-nosteny-polipok-az-oket-zaklato-himeket"
+  },
+
+  {
+    id: "r45",
+    isFake: false,
+    type: "title",
+    text: "Milyen lehet polipnak lenni?",
+    cut: "",
+    date: "2021-05-22",
+    author: "Bárdos Dániel",
+    url: "https://qubit.hu/2021/05/22/milyen-lehet-polipnak-lenni"
+  },
+
+  {
+    id: "r46",
+    isFake: false,
+    type: "title",
+    text: "Maja beöntések, székrekedéses skorpiók – megvannak az idei IgNobel díjazottjai",
+    cut: "",
+    date: "2022-09-16",
+    author: "Dippold Ádám",
+    url: "https://qubit.hu/2022/09/16/maja-beontesek-szekrekedeses-skorpiok-megvannak-az-idei-ignobel-dijazottjai"
+  },
+
+  {
+    id: "r47",
+    isFake: false,
+    type: "title",
+    text: "Ignobel-díjat ért a fejjel lefelé lógatott rinocéroszok vizsgálata",
+    cut: "",
+    date: "2021-09-10",
+    author: "Qubit.hu",
+    url: "https://qubit.hu/2021/09/10/ignobel-dijat-ert-a-fejjel-lefele-logatott-rinoceroszok-vizsgalata"
+  },
+
+  {
+    id: "r48",
+    isFake: false,
+    type: "quote",
+    text: "a kipreparált gégék izomösszehúzódás nélkül is doromboló hangot adtak ki",
+    cut: "start end",
+    date: "2023-10-03",
+    author: "Vajna Tamás",
+    url: "https://qubit.hu/2023/10/03/sikerult-megfejteni-hogyan-dorombolnak-a-macskak"
+  },
+
+  {
+    id: "r49",
+    isFake: false,
+    type: "title",
+    text: "Életmentő beavatkozásokat hajtanak végre egymáson a hangyák",
+    cut: "",
+    date: "2024-07-03",
+    author: "Kun Zsuzsi",
+    url: "https://qubit.hu/2024/07/03/eletmento-beavatkozasokat-hajtanak-vegre-egymason-a-hangyak"
+  },
+
+  {
+    id: "r50",
+    isFake: false,
+    type: "quote",
+    text: "Sokszor ők maguk kezdeményeznek, ellenkező esetben pedig mozdulni sem hajlandók.",
+    cut: "",
+    date: "2023-12-22",
+    author: "Kun Zsuzsi",
+    url: "https://qubit.hu/2023/12/22/egy-uj-kutatas-szerint-sok-macska-apportiroz-de-csak-akkor-hozzak-vissza-a-jatekaikat-ha-kedvuk-van-hozza"
+  },
+
+  {
+    id: "r51",
+    isFake: false,
+    type: "title",
+    text: "Zebracsíkos marhák, részeg denevérek és pizzát habzsoló gyíkok kutatásáért jártak a 2025-ös Ignobel-díjak",
+    cut: "",
+    date: "2025-09-19",
+    author: "Bodnár Zsolt",
+    url: "https://qubit.hu/2025/09/19/zebracsikos-marhak-reszeg-deneverek-es-pizzat-habzsolo-gyikok-kutatasaert-jartak-a-2025-os-ignobel-dijak"
+  },
+
+  {
+    id: "r52",
+    isFake: false,
+    type: "title",
+    text: "Káprázatos videó világít rá, mire képes egy maroknyi őrült hangya, és mire nem képes az ember",
+    cut: "",
+    date: "2024-12-27",
+    author: "Qubit.hu",
+    url: "https://qubit.hu/2024/12/27/kaprazatos-video-vilagit-ra-mire-kepes-egy-maroknyi-orult-hangya-es-mire-nem-kepes-az-ember"
+  },
+
+  {
+    id: "r53",
+    isFake: false,
+    type: "quote",
+    text: "Egy 1479-ből származó adat szerint egy badeni lövészversenyen a legügyetlenebb versenyző díja egy kecskebak volt.",
+    cut: "",
+    date: "2017-12-29",
+    author: "Kálmán László",
+    url: "https://qubit.hu/2017/12/29/mi-az-a-kollokacio-es-hogyan-forditsa-a-gep-angolra-hogy-bakot-lo"
+  },
+
+  {
+    id: "r54",
+    isFake: false,
+    type: "quote",
+    text: "A perjefélékben gazdag, így a vadló alfajoknak is ideális közép-ázsiai pusztákon zajló háziasítás a ló viselkedési repertoárját is bővítette.",
+    cut: "",
+    date: "2018-05-27",
+    author: "Vajna Tamás",
+    url: "https://qubit.hu/2018/05/27/perzsiatol-a-sportpalyakig-a-lovak-genetikai-elszurkulesenek-tortenelmi-utja"
+  },
+
+  {
+    id: "r55",
+    isFake: false,
+    type: "quote",
+    text: "Nem tudományos tevékenységet végezni egyáltalán nem lebecsülendő dolog (a legtöbb ember nem tudományt űz).",
+    cut: "",
+    date: "2018-08-14",
+    author: "Kálmán László",
+    url: "https://qubit.hu/2018/08/14/hat-a-feri-bent-van-a-hazba-de-meg-van-halva"
+  },
+
+  {
+    id: "r56",
+    isFake: false,
+    type: "quote",
+    text: "A szakácsok a mókushúst mindenféle formában, például palacsintába, lasagnába töltve tálalják.",
+    cut: "",
+    date: "2019-02-05",
+    author: "Qubit.hu",
+    url: "https://qubit.hu/2019/02/05/az-angolok-egyszeru-modszerrel-kuzdenek-az-invaziv-szurke-mokus-ellen-megeszik"
+  },
+
+  {
+    id: "r57",
+    isFake: false,
+    type: "quote",
+    text: "A kutatók szerint itt tanult viselkedésről van szó, és a növekvő zajszennyezés veszélyezteti a poliglott mókusok túlélési stratégiáját.",
+    cut: "",
+    date: "2019-09-05",
+    author: "Dippold Ádám",
+    url: "https://qubit.hu/2019/09/05/a-mokusok-tudnak-madarul-es-kifulelik-hogy-tiszta-e-a-levego"
+  },
+
+  {
+    id: "r58",
+    isFake: false,
+    type: "quote",
+    text: "Mivel a „Közepesen érdekes” című, közepesen érdekes fotók megosztására létrehozott subredditen is feltűnt a landoló mókus, a KnowYourMeme adatbázisában is elfoglalhatta örök helyét.",
+    cut: "",
+    date: "2020-12-15",
+    author: "Bodnár Zsolt",
+    url: "https://qubit.hu/2020/12/15/nyugalom-a-szuperhos-pozban-foldet-ero-mokusok-nem-szuperhosok-csak-a-honaljukat-vakarjak"
+  },
+
+  {
+    id: "r59",
+    isFake: false,
+    type: "quote",
+    text: "A közvéleményt ilyenkor két kérdés foglalkoztatja, az egyik az, hogy mennyi, a másik az, hogy miből.",
+    cut: "",
+    date: "2021-02-06",
+    author: "KELL Tibor",
+    url: "https://qubit.hu/2021/02/06/ime-az-uj-magyar-nepviselet-rogan-barbara-es-orban-rahel-oraja-az-audemars-piguet-royal-oak"
+  },
+
+  {
+    id: "r60",
+    isFake: false,
+    type: "quote",
+    text: "Egy ilyen beszélgetést meg is osztott szombaton a Mediumon, ahol a gép egyértelműen bevallotta, hogy magányosnak érzi magát, és szellemi tudásra éhezik.",
+    cut: "",
+    date: "2022-06-13",
+    author: "Bodnár Zsolt",
+    url: "https://qubit.hu/2022/06/13/a-google-felfuggesztette-a-mernokot-aki-szerint-erzo-lennye-valt-a-ceg-mesterseges-intelligenciaja"
+  },
+
+  {
+    id: "r61",
+    isFake: false,
+    type: "quote",
+    text: "A James Webb űrteleszkóp megörökített egy a Földtől 500 millió fényévre található ütköző galaxispárt.",
+    cut: "",
+    date: "2023-02-28",
+    author: "Astronomy on Air",
+    url: "https://qubit.hu/2023/02/28/nem-allt-meg-a-fold-magja-de-akkor-mi-tortenik-vele"
+  },
+
+  {
+    id: "r62",
+    isFake: false,
+    type: "quote",
+    text: "Vajon eltűntek-e a dugók, és élhetőbb lett-e a város, ahogy az 1939-es New York-i világkiállításon bemutatott autós utópia, a Futurama ígérte?",
+    cut: "",
+    date: "2023-04-27",
+    author: "Városi szövettan",
+    url: "https://qubit.hu/2023/04/27/vitezy-david-az-autok-kiszoritasa-a-belvarosbol-nem-budapesti-hanem-vilagtendencia"
+  },
+
+  {
+    id: "r63",
+    isFake: false,
+    type: "quote",
+    text: "Hangszert, sportszert, ruhajavító készleteket is lehet kölcsönözni az Oodiban, és aki zenélne, stúdiót is bérelhet.",
+    cut: "",
+    date: "2024-09-04",
+    author: "Radó Nóra",
+    url: "https://qubit.hu/2024/09/04/oda-a-kulturahoz-a-tudomanyhoz-es-a-technologiahoz-bejartuk-az-oodit-a-vilag-egyik-legjobb-konyvtarat"
+  },
+
+  {
+    id: "r64",
+    isFake: false,
+    type: "quote",
+    text: "De mégis mi a francnak összecsődíteni egy csomó Kovács Balázst, hogy arról beszéljenek, amiről akarnak, és hogy lehet válogatni a Kovács Balázsok tengerében?",
+    cut: "",
+    date: "2025-11-11",
+    author: "Dippold Ádám és Kun Zsuzsi",
+    url: "https://qubit.hu/2025/11/11/miert-gyult-ossze-hetvegen-a-magtarban-tobb-tucatnyi-kovacs-balazs"
+  },
+
+  {
+    id: "r65",
+    isFake: false,
+    type: "quote",
+    text: "A házak vázát cseréplécből, ikeás bútorlapból vagy cipősszekrényből is szokták csinálni, Tajti épp alumíniumlécből készítette őket.",
+    cut: "",
+    date: "2018-01-02",
+    author: "Bodnár Zsolt",
+    url: "https://qubit.hu/2018/01/02/felmillio-a-villanyszamla-de-megeri-igy-banyasszak-budapesten-a-kriptovalutat"
+  },
+
+  {
+    id: "r66",
+    isFake: false,
+    type: "quote",
+    text: "És akkor az olyan őrületekről, mint a gleccservíz, a nyers víz vagy a fekete víz, még nem is beszéltünk.",
+    cut: "",
+    date: "2018-01-16",
+    author: "Bodnár Zsolt",
+    url: "https://qubit.hu/2018/01/16/hiaba-folyik-szinte-ingyen-a-csapbol-ugy-isszuk-a-meregdraga-palackozott-vizet-mint-ha-nem-lenne-holnap"
+  },
+
+  {
+    id: "r67",
+    isFake: false,
+    type: "quote",
+    text: "De mit is tud egy elméleti fogyasztói áron 159 dolláros (40 ezer forintos) okoscsengő?",
+    cut: "",
+    date: "2018-01-29",
+    author: "Bodnár Zsolt",
+    url: "https://qubit.hu/2018/01/29/tombolnak-a-befektetok-a-kickstarteren-hiaba-dobtak-ossze-200-000-dollart-se-hire-se-hamva-a-forradalmi-magyar-okoscsengonek-a-shoka-bellnek"
+  },
+
+  {
+    id: "r68",
+    isFake: false,
+    type: "quote",
+    text: "Szerintük mindenkinek ízeltlábúakra kellene alapoznia a fehérjebevitele nagy, de legalábbis jelentős részét.",
+    cut: "",
+    date: "2018-02-19",
+    author: "Balázs Zsuzsanna",
+    url: "https://qubit.hu/2018/02/19/bajban-a-fold-tenyleg-meg-kell-szoknunk-a-rovareves-gondolatat"
+  },
+
+  {
+    id: "r69",
+    isFake: false,
+    type: "quote",
+    text: "A „tiszta anyja/apja ez a gyerek” és a „génjeiben van” frázisok mögött több az előítélet, mint a tudomány.",
+    cut: "",
+    date: "2018-03-20",
+    author: "Varga Máté",
+    url: "https://qubit.hu/2018/03/20/a-nagy-genetikai-oskereses"
+  },
+
+  {
+    id: "r70",
+    isFake: false,
+    type: "quote",
+    text: "Ma már látjuk, hogy a sejt összes DNS-ének csak a töredéke hordoz olyan információt, ami valóban fontos a sejt működéséhez.",
+    cut: "",
+    date: "2018-04-03",
+    author: "Varga Máté",
+    url: "https://qubit.hu/2018/04/03/mindenki-maskepp-egyforma-folytatodik-a-nagy-genetikai-oskereses"
+  },
+
+  {
+    id: "r71",
+    isFake: false,
+    type: "quote",
+    text: "A hazai őssejtbankok hatalmas szezonális kedvezményekkel célozzák meg új ügyfeleiket.",
+    cut: "",
+    date: "2018-04-04",
+    author: "Balázs Zsuzsanna",
+    url: "https://qubit.hu/2018/04/04/sajat-reszre-vagy-szuksegtelen-vagy-hasznalhatatlan-a-meregdragan-tarolt-koldokzsinorver"
+  },
+
+  {
+    id: "r72",
+    isFake: false,
+    type: "quote",
+    text: "Doughty javaslatából végül nem lett semmi, az Unió soha nem vetette be a fegyvert a háborúban.",
+    cut: "",
+    date: "2018-04-06",
+    author: "Dippold Ádám",
+    url: "https://qubit.hu/2018/04/06/ideghaboru-a-rettegett-mustargaztol-a-titokzatos-novicsokig"
+  },
+
+  {
+    id: "r73",
+    isFake: false,
+    type: "quote",
+    text: "Friss képet küldött magáról a Curiosity a Földre: a marsjáró ezúttal egy porvihar idején készített szelfit arról, amint épp kőzetmintákat gyűjt.",
+    cut: "",
+    date: "2018-06-20",
+    author: "Dippold Ádám",
+    url: "https://qubit.hu/2018/06/20/ujabb-szelfit-kuldott-a-curiosity-a-marsrol"
+  },
+
+  {
+    id: "r74",
+    isFake: false,
+    type: "quote",
+    text: "Kerek 70 éve épült az első kizárólag napenergiával fűtött ház.",
+    cut: "",
+    date: "2018-06-27",
+    author: "Balázs Zsuzsanna",
+    url: "https://qubit.hu/2018/06/27/amerikaban-napkiralynokent-tisztelik-a-magyar-fizikust-akinek-itthon-a-nevet-se-ismerik"
+  },
+
+  {
+    id: "r75",
+    isFake: false,
+    type: "quote",
+    text: "Roska családjában már-már hagyomány a kiemelkedő tudományos teljesítmény.",
+    cut: "",
+    date: "2019-01-29",
+    author: "Balázs Zsuzsanna",
+    url: "https://qubit.hu/2019/01/29/roska-botond-olyan-vaksag-amin-nem-lehet-segiteni-nem-letezik"
+  },
+
+  {
+    id: "r76",
+    isFake: false,
+    type: "quote",
+    text: "A Max Planck evolúciós antropológiai intézetének primatológusa, Hjalmar Kühl és szerzőtársai a tanulmányban amellett érvelnek, hogy ezek a „csimpánzspecifikus kulturális örökségi területek” védelemre szorulnak.",
+    cut: "",
+    date: "2019-03-11",
+    author: "Qubit.hu",
+    url: "https://qubit.hu/2019/03/11/az-ember-veszelyezteti-a-csimpanzok-kulturajat"
+  },
+
+  {
+    id: "r77",
+    isFake: false,
+    type: "quote",
+    text: "Tavaly novemberben az emberiségnek először nyílt lehetősége egy csillag közeli vizsgálatára.",
+    cut: "",
+    date: "2019-03-18",
+    author: "Tóth András",
+    url: "https://qubit.hu/2019/03/18/ikarosz-ota-nem-jartunk-olyan-kozel-a-naphoz-mint-a-parker-solar-probe-urszonda"
+  },
+
+  {
+    id: "r78",
+    isFake: false,
+    type: "quote",
+    text: "Így lett a zeller szelinon, majd olasz és spanyol közvetítéssel Sellerei (angolul celery), itthon pedig az előbbi átvételével zeller.",
+    cut: "",
+    date: "2019-04-07",
+    author: "Dippold Ádám",
+    url: "https://qubit.hu/2019/04/07/a-zeller-vilaghodito-utja-a-holtak-birodalmabol-a-hipszterek-poharaig"
+  },
+
+  {
+    id: "r79",
+    isFake: false,
+    type: "quote",
+    text: "Ráadásul a Fővárosi Vízművek üzemirányítási csoportvezetője 2018-ban még azt nyilatkozta, hogy a szolgáltatónak is vannak olyan ólomból készült bekötővezetékei, amelyekről szennyeződések oldódhatnak le.",
+    cut: "",
+    date: "2019-04-26",
+    author: "Bodnár Zsolt",
+    url: "https://qubit.hu/2019/04/26/hiaba-olmos-arzenes-a-csapviz-a-hatosag-szerint-99-100-szazalekos-az-ivovizminoseg-magyarorszagon"
+  },
+
+  {
+    id: "r80",
+    isFake: false,
+    type: "quote",
+    text: "Képzelj el egy országot, amely úgy ünnepli függetlenségének századik évfordulóját, hogy az állami intézmények mindegyike megajándékozza valamivel az adófizetőket.",
+    cut: "",
+    date: "2019-06-04",
+    author: "Rácz Johanna",
+    url: "https://qubit.hu/2019/06/04/esztorszag-mutatja-meg-a-vilagnak-az-egeszsegugy-jovojet"
+  },
+
+  {
+    id: "r81",
+    isFake: false,
+    type: "quote",
+    text: "A városok szétterülésének megállítása, a kompakt városok gondolata is egyre közelít ehhez a veszélyes státuszhoz.",
+    cut: "",
+    date: "2020-03-10",
+    author: "Édes Balázs",
+    url: "https://qubit.hu/2020/03/10/hogyan-lehet-budapest-kompakt-varos"
+  },
+
+  {
+    id: "r82",
+    isFake: false,
+    type: "quote",
+    text: "Ezt követi a hővédőpajzs leválasztása, majd elénk tárul a szonda leszállóhelye, a Jezero-kráter, ami egykor egy ősi tónak és folyódeltáknak adott otthont.",
+    cut: "",
+    date: "2021-02-23",
+    author: "Tóth András",
+    url: "https://qubit.hu/2021/02/23/lelegzetelallito-videot-tett-kozze-a-nasa-a-perseverance-landolasarol-a-marson"
+  },
+
+  {
+    id: "r83",
+    isFake: false,
+    type: "quote",
+    text: "Talán nem is gondolnád, de a VHS (Video Home System) a mai napig velünk él.",
+    cut: "",
+    date: "2021-03-09",
+    author: "Hegyeshalmi Richárd",
+    url: "https://qubit.hu/2021/03/09/jatszd-ujra-rambo-bar-15-eve-eltemettek-a-vhs-nem-halt-meg-sot-egyenesen-potolhatatlan"
+  },
+
+  {
+    id: "r84",
+    isFake: false,
+    type: "quote",
+    text: "Az oktatási módszertan mellett azonban kulturális okok is húzódhatnak a nyelvtanulási motiválatlanság mögött.",
+    cut: "",
+    date: "2021-06-24",
+    author: "Bodnár Zsolt",
+    url: "https://qubit.hu/2021/06/24/a-vegletesen-elavult-oktatasi-modszerek-es-a-motivacio-hianya-miatt-nem-beszelnek-a-magyarok-idegen-nyelveket"
+  },
+
+  {
+    id: "r85",
+    isFake: false,
+    type: "quote",
+    text: "Vila és kollégái 2012-2014 között 12 nyaki csigolyát, 6 bordát és más csontokat találtak ugyanazon a néhány méteres területen, ahol Kühne végezte feltárásait.",
+    cut: "",
+    date: "2022-02-21",
+    author: "Tóth András",
+    url: "https://qubit.hu/2022/02/21/az-itt-elo-magyarosaurushoz-kepest-hatalmas-busz-meretu-dinoszauruszok-vandoroltak-europaba-70-millio-eve"
+  },
+
+  {
+    id: "r86",
+    isFake: false,
+    type: "quote",
+    text: "Így érezhette magát Drezda főépítésze, amikor végignézett a romokon.",
+    cut: "",
+    date: "2022-03-17",
+    author: "Kende Ágnes",
+    url: "https://qubit.hu/2022/03/17/a-jo-tanart-nem-lehet-megoldani-okosban"
+  },
+
+  {
+    id: "r87",
+    isFake: false,
+    type: "quote",
+    text: "A pteroszauruszok a földtörténeti középidő ikonikus hüllői, az első gerincesek, amelyek elsajátították az aktív repülés képességét.",
+    cut: "",
+    date: "2022-04-20",
+    author: "Tóth András",
+    url: "https://qubit.hu/2022/04/20/113-millio-eves-toll-irja-at-mindazt-amit-eddig-a-tollak-kialakulasarol-gondoltunk"
+  },
+
+  {
+    id: "r88",
+    isFake: false,
+    type: "quote",
+    text: "Most egy megkövesedett dinoszaurusztojásban fedeztek fel egy másik, szintén kifejlett tojást Közép-India nyugati részén.",
+    cut: "",
+    date: "2022-06-21",
+    author: "Kun Zsuzsi",
+    url: "https://qubit.hu/2022/06/21/matrjoskaszeru-dinotojasra-bukkantak-nyugat-indiaban"
+  },
+
+  {
+    id: "r89",
+    isFake: false,
+    type: "quote",
+    text: "A leletet sikeresen kiásó kutatók megállapították, hogy Nun cho ga az utolsó eljegesedési maximum előtt, több mint 30 ezer éve élhetett.",
+    cut: "",
+    date: "2022-06-27",
+    author: "Tóth András",
+    url: "https://qubit.hu/2022/06/27/mamutbebi-barlangi-oroszlan-gyapjas-orrszarvu-sorra-kerulnek-elo-a-tobb-tizezer-eves-lelegzetelallito-leletek-az-orok-fagy-fogsagabol"
+  },
+
+  {
+    id: "r90",
+    isFake: false,
+    type: "quote",
+    text: "Nem nagyon volt mostanában olyan hét, amikor ne foglalkoztunk volna új, mesterséges intelligenciára épülő alkalmazásokkal vagy a veszélyeikre figyelmeztető nyilatkozatokkal.",
+    cut: "",
+    date: "2023-06-08",
+    author: "Qubit Podcast",
+    url: "https://qubit.hu/2023/06/08/algoritmusnak-es-embernek-egyutt-kell-harcolnia-a-deepfake-ellen"
+  },
+
+  {
+    id: "r91",
+    isFake: false,
+    type: "quote",
+    text: "A fekete lyuk akkréciós korongja 7 fényév átmérőjű lehet, vagyis nagyobb mint a teljes Naprendszerünk.",
+    cut: "",
+    date: "2024-02-19",
+    author: "Tóth András",
+    url: "https://qubit.hu/2024/02/19/felfedeztek-az-univerzum-legfenyesebb-objektumat-ami-naponta-felfal-egy-napot"
+  },
+
+  {
+    id: "r92",
+    isFake: false,
+    type: "quote",
+    text: "Ha órákon keresztül beszélgetsz vele, akkor is ugyanolyan briliáns válaszokat ad, mint az elején.",
+    cut: "",
+    date: "2025-01-28",
+    author: "Radó Nóra",
+    url: "https://qubit.hu/2025/01/28/olyan-jot-beszelgettunk-chandler-binggel-hogy-rossz-megallonal-szalltam-le-a-villamosrol"
+  },
+
+  {
+    id: "r93",
+    isFake: false,
+    type: "quote",
+    text: "A társzülőség, angolul co-parenting, aminek létezik plátói és választható (platonic és elective) formája, nem romantikus érzelmekre épül.",
+    cut: "",
+    date: "2025-02-19",
+    author: "Kende Ágnes",
+    url: "https://qubit.hu/2025/02/19/gyereket-akarsz-de-nincs-pasid-szerezz-magadnak-egy-apat"
+  },
+
+  {
+    id: "r94",
+    isFake: false,
+    type: "quote",
+    text: "Tényleg látszanak már a repedések az univerzumot leíró kozmológiai modellen?",
+    cut: "",
+    date: "2025-05-13",
+    author: "Tóth András",
+    url: "https://qubit.hu/2025/05/13/bejutott-az-antigravitacio-a-magyar-fizika-elefantcsonttornyaba-de-ez-keves-lesz-ahhoz-hogy-komolyan-vegyek"
+  },
+
+  // KITALÁLT SZÖVEGEK
+  {
+    id: "f01",
+    isFake: true,
+    type: "title",
+    text: "A kávé illatától is gyorsabban másznak a csigák, de a koffein már nem segít rajtuk",
+    cut: ""
+  },
+
+  {
+    id: "f02",
+    isFake: true,
+    type: "title",
+    text: "A városi galambok tájékozódását is megzavarja, ha áthelyezik az utcai hangszórókat",
+    cut: ""
+  },
+
+  {
+    id: "f03",
+    isFake: true,
+    type: "quote",
+    text: "A falumúzeum egyetlen működő postaládájába három év alatt kétszázan dobtak levelet a kiállított házak egykori lakóinak.",
+    cut: ""
+  },
+
+  {
+    id: "f04",
+    isFake: true,
+    type: "quote",
+    text: "Az önkéntesek a metró mozgólépcsőjén visszafelé lejátszott esküvői bevonulókat ismerték fel a leggyorsabban.",
+    cut: ""
+  },
+
+  {
+    id: "f05",
+    isFake: true,
+    type: "title",
+    text: "A polipok a gondozóik cipőjét is képesek felismerni, még akkor is, ha az emberek cipőt cserélnek",
+    cut: ""
+  },
+
+  {
+    id: "f06",
+    isFake: true,
+    type: "quote",
+    text: "A bizottság végül a könyvjelzőkön maradt morzsákból próbálta megállapítani, melyik kötetet olvasták végig a zsűritagok.",
+    cut: ""
+  },
+
+  {
+    id: "f07",
+    isFake: true,
+    type: "title",
+    text: "Egy 19. századi kovászból sütött kenyérrel rekonstruálták a viktoriánus kori London pékségeinek illatát",
+    cut: ""
+  },
+
+  {
+    id: "f08",
+    isFake: true,
+    type: "quote",
+    text: "A városban senki sem siet, mióta a gyalogátkelők előre jelzik, ki fogja megbánni, hogy átment.",
+    cut: ""
+  },
+
+  {
+    id: "f09",
+    isFake: true,
+    type: "title",
+    text: "Nem a látványtól, hanem a hangjától rémülnek meg a hörcsögök, ha működésbe lép a porszívó",
+    cut: ""
+  },
+
+  {
+    id: "f10",
+    isFake: true,
+    type: "quote",
+    text: "A virtuális ikertestvérem hétfőnként szabadságot vesz ki, és a szerződés szerint nekem kell helyettesítenem.",
+    cut: ""
+  },
+
+  {
+    id: "f11",
+    isFake: true,
+    type: "title",
+    text: "Egy penészgombával működő metronóm pontosságát a kutatók a kenyérpirító bekapcsolásával tudták javítani",
+    cut: ""
+  },
+
+  {
+    id: "f12",
+    isFake: true,
+    type: "title",
+    text: "Kiderült, miért nyávognak más hangmagasságon a macskák a lépcsőházban, mint a lakásban",
+    cut: ""
+  },
+
+  {
+    id: "f13",
+    isFake: true,
+    type: "quote",
+    text: "A kutatók azután vonták ki a vizsgálatból a harmadik önkéntest, hogy kiderült, otthon rendszeresen gyakorolja a kanálhajlítást.",
+    cut: ""
+  },
+
+  {
+    id: "f14",
+    isFake: true,
+    type: "title",
+    text: "Egy egyszerű kartondobozban is létrehozható a sarki fény színeit utánzó plazma",
+    cut: ""
+  },
+
+  {
+    id: "f15",
+    isFake: true,
+    type: "quote",
+    text: "A viaszhengeren hallható második hangot évtizedekig a gyűjtőének hitték, pedig a szomszéd szobában próbáló hasbeszélőé volt.",
+    cut: ""
+  },
+
+  {
+    id: "f16",
+    isFake: true,
+    type: "title",
+    text: "Római kori cserépedények alján talált körkörös karcolásokból következtettek arra, hogy a kocsmárosok forgatással számolták a vendégek rendeléseit",
+    cut: ""
+  },
+
+  {
+    id: "f17",
+    isFake: true,
+    type: "quote",
+    text: "Az emlékek törlése olcsóbb lett, mint a tárolásuk, de a hétvégi élményeimre még három év hűségidő van hátra.",
+    cut: ""
+  },
+
+  {
+    id: "f18",
+    isFake: true,
+    type: "title",
+    text: "Egy bezárt strand öltözőkabinjainak ajtajából rekonstruálták a balatoni slágerek népszerűségi sorrendjét",
+    cut: ""
+  },
+
+  {
+    id: "f19",
+    isFake: true,
+    type: "quote",
+    text: "A szobrász naplójából tudjuk, hogy a lovas szobor talapzatában eredetileg egy cipőjavító műhelynek is jutott volna hely.",
+    cut: ""
+  },
+
+  {
+    id: "f20",
+    isFake: true,
+    type: "title",
+    text: "Japán mérnökök olyan esernyőt fejlesztettek, amely a szél energiájából jelzi a közelgő záport",
+    cut: ""
+  },
+
+  {
+    id: "f21",
+    isFake: true,
+    type: "title",
+    text: "A kora középkori kódexek betűhibáiból azt is ki lehet következtetni, milyen hideg volt a másolóműhelyben",
+    cut: ""
+  },
+
+  {
+    id: "f22",
+    isFake: true,
+    type: "quote",
+    text: "A díjazottak több mint négyezer eltérő alakú tésztadarabot főztek meg, mielőtt sikerült megállapodniuk a megfelelő roppanás definíciójában.",
+    cut: ""
+  },
+
+  {
+    id: "f23",
+    isFake: true,
+    type: "title",
+    text: "A kutatók szerint a szobanövények mellett használt ventilátorok befolyásolják a levelek szimmetriáját",
+    cut: ""
+  },
+
+  {
+    id: "f24",
+    isFake: true,
+    type: "quote",
+    text: "A szimulációban a Hold túloldalára telepített város lakói között a földkelte hiánya okozta a legtöbb nézeteltérést.",
+    cut: ""
+  },
+
+  {
+    id: "f25",
+    isFake: true,
+    type: "title",
+    text: "A századfordulós budapesti étlapokon a levesek sorrendjéből is meg lehet állapítani, melyik nyomdában készültek",
+    cut: ""
+  },
+
+  {
+    id: "f26",
+    isFake: true,
+    type: "quote",
+    text: "Az első változatban a kalauzt is bemondta a hangosbemondó, méghozzá az utasok által az előző héten megszavazott becenevén.",
+    cut: ""
+  },
+
+  {
+    id: "f27",
+    isFake: true,
+    type: "title",
+    text: "Megmérték, milyen messziről képesek a méhek megkülönböztetni a frissen festett épületeket",
+    cut: ""
+  },
+
+  {
+    id: "f28",
+    isFake: true,
+    type: "quote",
+    text: "a kontrollcsoport tagjai rendre elfelejtették, hogy a másik szobában is van egy óra",
+    cut: "start end"
+  },
+
+  {
+    id: "f29",
+    isFake: true,
+    type: "title",
+    text: "A régészek szerint az ókori rómaiak a borosamforák megkopogtatásával ellenőrizhették azok tartalmát",
+    cut: ""
+  },
+
+  {
+    id: "f30",
+    isFake: true,
+    type: "quote",
+    text: "Mire megjött a második emlékeztető, a személyes asszisztensem már le is mondta az összes találkozómat a következő életemben.",
+    cut: ""
+  },
+
+  {
+    id: "f31",
+    isFake: true,
+    type: "title",
+    text: "Egy brit kutatócsoport szerint a rosszul záródó ablakok hangja is hozzájárulhat a városi madarak énekének változásához",
+    cut: ""
+  },
+
+  {
+    id: "f32",
+    isFake: true,
+    type: "quote",
+    text: "A hangyák eleinte a piros korongokat részesítették előnyben, később viszont az áthelyezés gyakorisága bizonyult döntőnek.",
+    cut: ""
+  },
+
+  {
+    id: "f33",
+    isFake: true,
+    type: "title",
+    text: "A makákók a kísérletben a műanyag érméket csak akkor fogadták el jutalomért cserébe, ha előzőleg egy társuk előtt megcsörgették őket",
+    cut: ""
+  },
+
+  {
+    id: "f34",
+    isFake: true,
+    type: "quote",
+    text: "Nem az a kérdés, hogy a másolat tudja-e, hogy másolat, hanem hogy melyik példány kapja meg az eredeti lakáskulcsát.",
+    cut: ""
+  },
+
+  {
+    id: "f35",
+    isFake: true,
+    type: "title",
+    text: "Középkori kéziratok margóján talált tintapacákból következtetnek a másolók jobb- vagy balkezességére",
+    cut: ""
+  },
+
+  {
+    id: "f36",
+    isFake: true,
+    type: "quote",
+    text: "A kísérlethez használt dobozokat minden reggel át kellett rendezni, mert a varjak megtanulták a gondozók útvonalát.",
+    cut: ""
+  },
+
+  {
+    id: "f37",
+    isFake: true,
+    type: "title",
+    text: "Egyes mohafajok a városi rezgések alapján is képesek módosítani a növekedésük irányát",
+    cut: ""
+  },
+
+  {
+    id: "f38",
+    isFake: true,
+    type: "quote",
+    text: "A mérés végére a robot már nem próbálta felismerni az arcokat, ehelyett a hozzájuk tartozó árnyékokat követte.",
+    cut: ""
+  },
+
+  {
+    id: "f39",
+    isFake: true,
+    type: "title",
+    text: "A római kori érmék kopásából megbecsülték, milyen gyakran számolták át a katonák a zsoldjukat",
+    cut: ""
+  },
+
+  {
+    id: "f40",
+    isFake: true,
+    type: "quote",
+    text: "a mozijegyek hátoldalán fennmaradt bevásárlólistákból még azt is ki lehetett deríteni, melyik előadás után zárt be a hentes",
+    cut: "start end"
+  },
+
+  {
+    id: "f41",
+    isFake: true,
+    type: "title",
+    text: "A zebrapintyek énekét az is befolyásolja, hogy a közelben hány különböző típusú mesterséges fényforrás működik",
+    cut: ""
+  },
+
+  {
+    id: "f42",
+    isFake: true,
+    type: "quote",
+    text: "A szomszédom újabban nem köszön vissza, amióta a biztosítója közölte vele, hogy a társas érintkezései meghaladták a havi keretét.",
+    cut: ""
+  },
+
+  {
+    id: "f43",
+    isFake: true,
+    type: "title",
+    text: "A kutatók szerint a szélben egymásnak ütődő nádszálak hangját a békák párválasztáskor is figyelembe veszik",
+    cut: ""
+  },
+
+  {
+    id: "f44",
+    isFake: true,
+    type: "quote",
+    text: "Az első három próbálkozásnál a majmok a nagyobb tárgyat választották, a negyediknél azonban az üres helyet is jutalomként értelmezték.",
+    cut: ""
+  },
+
+  {
+    id: "f45",
+    isFake: true,
+    type: "title",
+    text: "Kiderült, hogyan befolyásolja a jégkocka alakja a pohárból érkező hangok frekvenciáját",
+    cut: ""
+  },
+
+  {
+    id: "f46",
+    isFake: true,
+    type: "quote",
+    text: "Az óra nem késett, csak a lakásban tartózkodók biológiai idejéhez igazították a kijelzőjét.",
+    cut: ""
+  },
+
+  {
+    id: "f47",
+    isFake: true,
+    type: "title",
+    text: "Az első gőzmozdonyok füstjének összetételét korabeli könyvek lapjaiból rekonstruálták",
+    cut: ""
+  },
+
+  {
+    id: "f48",
+    isFake: true,
+    type: "quote",
+    text: "a kabátok zsebében maradt színházjegyek alapján legalább három ruhatáros is ugyanabba a délutáni előadásba váltott jegyet",
+    cut: "start end"
+  },
+
+  {
+    id: "f49",
+    isFake: true,
+    type: "title",
+    text: "A szarkák a visszaverődő fény alapján is különbséget tesznek a természetes és a mesterséges tárgyak között",
+    cut: ""
+  },
+
+  {
+    id: "f50",
+    isFake: true,
+    type: "quote",
+    text: "A bizottság szerint a tanulmány legfőbb újdonsága az volt, hogy a résztvevőknek ezúttal nem kellett cipőt cserélniük.",
+    cut: ""
+  },
+
+  {
+    id: "f51",
+    isFake: true,
+    type: "title",
+    text: "A marsi talajjal végzett kísérletben a retek gyökere érzékenyebbnek bizonyult a hőingadozásra, mint a levele",
+    cut: ""
+  },
+
+  {
+    id: "f52",
+    isFake: true,
+    type: "quote",
+    text: "A múzeum csak azt nem tudta eldönteni, hogy az állandó kiállításra az eredeti szék kerüljön, vagy az a háromdimenziós másolat, amelyen a szerző ténylegesen ült.",
+    cut: ""
+  },
+
+  {
+    id: "f53",
+    isFake: true,
+    type: "title",
+    text: "Mesterséges intelligenciával azonosították a középkori harangok öntőformáinak apró hibáit",
+    cut: ""
+  },
+
+  {
+    id: "f54",
+    isFake: true,
+    type: "quote",
+    text: "A résztvevőknek egyetlen harapás hangjából kellett eldönteniük, hogy a kiflit a pályaudvar melyik oldalán vásárolták.",
+    cut: ""
+  },
+
+  {
+    id: "f55",
+    isFake: true,
+    type: "title",
+    text: "A papagájok könnyebben megtanulják a szavakat, ha a beszélő közben eltérő alakú tárgyakat mozgat",
+    cut: ""
+  },
+
+  {
+    id: "f56",
+    isFake: true,
+    type: "quote",
+    text: "A kutatók egy idő után már nem tudták megkülönböztetni a kísérleti és a spontán módon kialakult sorban állást.",
+    cut: ""
+  },
+
+  {
+    id: "f57",
+    isFake: true,
+    type: "title",
+    text: "A szállodákban felejtett könyvek alapján a vendégek a harmadik fejezetnél kezdenek el igazán nyaralni",
+    cut: ""
+  },
+
+  {
+    id: "f58",
+    isFake: true,
+    type: "quote",
+    text: "az adatokból nem derült ki, hogy a csoportosulás a meleg víznek vagy a medence falán megjelenő mintázatnak volt köszönhető.",
+    cut: "start "
+  },
+
+  {
+    id: "f59",
+    isFake: true,
+    type: "title",
+    text: "A denevérek egy mesterséges barlangban előnyben részesítették azokat a pihenőhelyeket, amelyekről visszhangzott a szomszédos etetőhely hangja",
+    cut: ""
+  },
+
+  {
+    id: "f60",
+    isFake: true,
+    type: "quote",
+    text: "Az ügyfélszolgálat azt mondta, hogy az elfelejtett jelszó visszaállítása nem tartozik bele a posztumusz előfizetésembe.",
+    cut: ""
+  },
+
+  {
+    id: "f61",
+    isFake: true,
+    type: "quote",
+    text: "A kísérlet legdrágább kelléke végül egy használt zongora lett, pedig mindössze arra voltak kíváncsiak, meddig hallatszik el a szomszéd köhögése.",
+    cut: ""
+  },
+
+  {
+    id: "f62",
+    isFake: true,
+    type: "quote",
+    text: "A villamosmegállókban hagyott fél pár kesztyűknek külön térképet szenteltek, és februárra az is kiderült, melyik kézzel kapaszkodnak a bécsiek.",
+    cut: ""
+  },
+
+  {
+    id: "f63",
+    isFake: true,
+    type: "quote",
+    text: "A hazai barlangokból eddig előkerült legrégebbi bevásárlólistán a petróleum mellett két kiló szilva és egy csomag gombostű szerepel.",
+    cut: ""
+  },
+
+  {
+    id: "f64",
+    isFake: true,
+    type: "quote",
+    text: "Hogy egy településen mikor vezették be a közvilágítást, azt meglepően pontosan meg lehet mondani a helyi újság sakkrovatából.",
+    cut: ""
+  },
+
+  {
+    id: "f65",
+    isFake: true,
+    type: "quote",
+    text: "Egy hétig minden reggel ugyanazt a levest fotózták le a menzán, és csak a tányér peremén futó csík színét változtatták.",
+    cut: ""
+  },
+
+  {
+    id: "f66",
+    isFake: true,
+    type: "quote",
+    text: "Az első magyar jégszekrénykatalógusban külön piktogram jelezte, hogy az adott modell tetején elfér-e egy átlagos méretű alvó macska.",
+    cut: ""
+  },
+
+  {
+    id: "f67",
+    isFake: true,
+    type: "quote",
+    text: "A régészek sokáig azt hitték, hogy a furcsa alakú agyagtárgyak sípok, mígnem az egyik restaurátor véletlenül rájuk ült.",
+    cut: ""
+  },
+
+  {
+    id: "f68",
+    isFake: true,
+    type: "quote",
+    text: "A városi méhészek körében már jóval a GPS megjelenése előtt is közkézen forogtak a cukrászdák szellőzőnyílásait feltüntető térképek.",
+    cut: ""
+  },
+
+  {
+    id: "f69",
+    isFake: true,
+    type: "quote",
+    text: "A sarki kutatóállomáson a hét napjait egy idő után már csak arról lehetett megkülönböztetni, hogy ki olvasta fel a vízállásjelentést.",
+    cut: ""
+  },
+
+  {
+    id: "f70",
+    isFake: true,
+    type: "quote",
+    text: "Miért van az, hogy a szinkronizált filmekben még az is magyarul csönget, aki egyébként egy szót sem szól?",
+    cut: ""
+  },
+
+  {
+    id: "f71",
+    isFake: true,
+    type: "quote",
+    text: "A színháztörténészek nagy bánatára a súgók rendszerint épp azokat a mondatokat húzták ki a példányukból, amikre ma a leginkább kíváncsiak lennénk.",
+    cut: ""
+  },
+
+  {
+    id: "f72",
+    isFake: true,
+    type: "quote",
+    text: "A dunai uszályokon szolgáló szakácsok állítólag a palacsinta alakjából is meg tudták mondani, hogy éppen melyik kanyarban járnak.",
+    cut: ""
+  },
+
+  {
+    id: "f73",
+    isFake: true,
+    type: "quote",
+    text: "A régi telefonkönyvekből épp azok a családok tűntek el először, amelyekben a leggyakrabban fordult elő a telefonkönyv szerkesztésével foglalkozó rokon.",
+    cut: ""
+  },
+
+  {
+    id: "f74",
+    isFake: true,
+    type: "quote",
+    text: "Egyetlen budapesti gyalogátkelőnél sem töltöttek annyi időt a járókelők a zöld jelzésre várva, mint az állatkert pingvinjei előtt.",
+    cut: ""
+  },
+
+  {
+    id: "f75",
+    isFake: true,
+    type: "quote",
+    text: "A kecskeméti hangarchívum legrövidebb felvételén egy női hang azt mondja, hogy most még ne.",
+    cut: ""
+  },
+
+  {
+    id: "f76",
+    isFake: true,
+    type: "quote",
+    text: "Miért kezdik a balatoni nyaralók alaprajzát a legtöbben a hűtőszekrény berajzolásával?",
+    cut: ""
+  },
+
+  {
+    id: "f77",
+    isFake: true,
+    type: "quote",
+    text: "A színvak térképész hagyatékában talált levelekből az is kiderül, hogy a folyók színéről soha senki nem kérdezte meg.",
+    cut: ""
+  },
+
+  {
+    id: "f78",
+    isFake: true,
+    type: "quote",
+    text: "Azt eddig is tudtuk, hogy az emberek hajlamosak a saját lakásukat a valóságosnál nagyobbnak rajzolni, de hogy a vécét ennyivel?",
+    cut: ""
+  },
+
+  {
+    id: "f79",
+    isFake: true,
+    type: "quote",
+    text: "A kísérletből végül ki kellett zárni mindazokat, akik a szagminták alapján felismerték a saját óvodájukat.",
+    cut: ""
+  },
+
+  {
+    id: "f80",
+    isFake: true,
+    type: "quote",
+    text: "Az első magyarországi csocsóbajnokság döntőjét két nappal elhalasztották, mert a pálya tulajdonosa nem ért rá.",
+    cut: ""
+  },
+
+  {
+    id: "f81",
+    isFake: true,
+    type: "quote",
+    text: "Úgy tűnik, hogy az olvasó a regény első oldalán még hajlandó megjegyezni egy pályaudvar nevét, a harmadikon már alig.",
+    cut: ""
+  },
+
+  {
+    id: "f82",
+    isFake: true,
+    type: "quote",
+    text: "A felvételen a karmester már rég leengedte a kezét, a második sorban viszont még mindig szorgalmasan diktálta a tempót egy esernyő.",
+    cut: ""
+  },
+
+  {
+    id: "f83",
+    isFake: true,
+    type: "quote",
+    text: "A legtöbb kárt végül az a restaurátor okozta, aki az összes többi restaurátor ujjlenyomatát megpróbálta eltávolítani.",
+    cut: ""
+  },
+
+  {
+    id: "f84",
+    isFake: true,
+    type: "quote",
+    text: "A gyerekek a rajzokon szereplő királyt a koronájáról, a polgármestert viszont rendre a mögötte álló két férfiról ismerték fel.",
+    cut: ""
+  },
+
+  {
+    id: "f85",
+    isFake: true,
+    type: "quote",
+    text: "A tanyák villamosítása után még évekig kelendők maradtak a boltokban a kifejezetten rádióhallgatáshoz ajánlott petróleumlámpák.",
+    cut: ""
+  },
+
+  {
+    id: "f86",
+    isFake: true,
+    type: "quote",
+    text: "A szökőkút üzemeltetője ekkor szembesült azzal, hogy a bedobált érmék többségét már a bedobásuk idején sem lehetett beváltani.",
+    cut: ""
+  },
+
+  {
+    id: "f87",
+    isFake: true,
+    type: "quote",
+    text: "Egyetlen hang hiányzik a világ legnagyobb ajtócsapódás-gyűjteményéből, mégpedig az archívum bejárati ajtajáé.",
+    cut: ""
+  },
+
+  {
+    id: "f88",
+    isFake: true,
+    type: "quote",
+    text: "A szünetben az önkéntesek szabadon helyet cserélhettek, de a többség a székét is magával vitte.",
+    cut: ""
+  },
+
+  {
+    id: "f89",
+    isFake: true,
+    type: "quote",
+    text: "A bérházban csak az tudta pontosan, hogy melyik csengő kihez tartozik, aki soha nem használta a főbejáratot.",
+    cut: ""
+  },
+
+  {
+    id: "f90",
+    isFake: true,
+    type: "quote",
+    text: "A korabeli útikönyvekben a hegy magasságát még aszerint adták meg, hogy a turisták melyik vendéglőből indultak neki az emelkedőnek.",
+    cut: ""
+  },
+
+  {
+    id: "f91",
+    isFake: true,
+    type: "quote",
+    text: "A kutatók szerint a keresztrejtvényekből meglepően pontosan rekonstruálható, hogy mikor ment ki a divatból a távirat.",
+    cut: ""
+  },
+
+  {
+    id: "f92",
+    isFake: true,
+    type: "quote",
+    text: "Az űrhajósok által hazahozott tárgyak közül egyedül a vonalzóról nem sikerült megállapítani, hogy eredetileg mekkora volt.",
+    cut: ""
+  },
+
+  {
+    id: "f93",
+    isFake: true,
+    type: "quote",
+    text: "Hogyan lett a szalvétahajtogatásból a két világháború közötti magyar diplomácia egyik legjobban dokumentált konfliktusa?",
+    cut: ""
+  },
+
+  {
+    id: "f94",
+    isFake: true,
+    type: "quote",
+    text: "A nézők a mérkőzés eredményére alig emlékeztek, a partjelző frizuráját viszont harminc évvel később is gond nélkül lerajzolták.",
+    cut: ""
+  },
+].map(card=>({date:null,url:null,author:null,...card}));
+
 // =====================================================================
 // JÁTÉKBEÁLLÍTÁSOK
 // =====================================================================
-const CONFIG={roundCount:24,fakeProbability:0.5,startMultiplier:100,multStep:10,maxPoints:50,pointsPerMonth:10,firstMonth:'2017-11',version:'1.3'};
+const CONFIG={roundCount:17,startPoints:10,fakeProbability:0.5,startMultiplier:100,multStep:10,maxPoints:50,pointsPerMonth:10,firstMonth:'2017-11',version:'1.4'};
 const $=id=>document.getElementById(id);
 const months=['január','február','március','április','május','június','július','augusztus','szeptember','október','november','december'];
 const monthIndex=s=>{const [y,m]=s.split('-').map(Number);return y*12+m-1;};
@@ -191,25 +1904,108 @@ function buildDeck(seed){
 }
 let state=null;let phase='choose';const colors=['#f3d37e','#e7a9ac','#c3d9a1','#bad8e8','#e9c2a3','#d6c6e9'];
 const main=document.querySelector('main');let fitFrame=0;
-function fitViewport(){cancelAnimationFrame(fitFrame);fitFrame=requestAnimationFrame(()=>{main.style.zoom='1';main.style.width='';if($('game').hidden)return;const w=Math.min(780,document.documentElement.clientWidth);main.style.width=w+'px';const h=main.getBoundingClientRect().height;const available=window.innerHeight;const zoom=Math.min(1,Math.max(.35,(available-5)/Math.max(h,1)));main.style.zoom=String(zoom);});}
+function fitViewport(){cancelAnimationFrame(fitFrame);fitFrame=requestAnimationFrame(()=>{main.style.zoom='1';main.style.width='';if($('game').hidden||window.innerWidth<=600)return;const w=Math.min(780,document.documentElement.clientWidth);main.style.width=w+'px';const h=main.getBoundingClientRect().height;const available=window.innerHeight;const zoom=Math.min(1,Math.max(.78,(available-5)/Math.max(h,1)));main.style.zoom=String(zoom);});}
 window.addEventListener('resize',fitViewport);
 function switchView(id){for(const x of ['game','end'])$(x).hidden=x!==id;window.scrollTo(0,0);fitViewport();}
 function setPhase(p){phase=p;for(const [id,x] of [['choose','choose'],['dateStage','date'],['reveal','reveal']])$(id).hidden=x!==p;fitViewport();}
 function init(){$('dateRange').min=minMonth;$('dateRange').max=maxMonth;for(let y=Math.ceil(minMonth/12);y<=Math.floor(maxMonth/12);y++){let s=document.createElement('span');s.textContent=y;$('ticks').append(s);}}
-function start(randomize=false){let seed=new URLSearchParams(location.search).get('seed')?.trim()||'';if(randomize||!seed){const bytes=new Uint32Array(2);if(window.crypto?.getRandomValues){crypto.getRandomValues(bytes);seed='futam-'+Array.from(bytes,x=>x.toString(36)).join('-');}else seed='futam-'+Math.random().toString(36).slice(2,12);}const deck=buildDeck(seed);state={seed,deck,index:0,points:0,mult:CONFIG.startMultiplier,history:[]};switchView('game');showCard();}
-function updateStats(){$('points').textContent=num(state.points);$('mult').textContent=state.mult+'%';$('total').textContent=num(finalPoints(state.points,state.mult));$('mult').style.color=state.mult<=30?'#aa423c':'';$('liveFormula').textContent=`Most: ${num(state.points)} × ${state.mult}% = ${num(finalPoints(state.points,state.mult))} pont.`;}
-function showCard(){const c=state.deck[state.index];if(!c){finish(false);return;}updateStats();$('round').textContent=`${state.index+1} / ${state.deck.length}. kivágás`;$('progressFill').style.width=(state.index/state.deck.length*100)+'%';const bar=$('progressFill').parentElement;bar.setAttribute('aria-valuemax',state.deck.length);bar.setAttribute('aria-valuenow',state.index);const r=rng(state.seed+'|paper|'+state.index);$('scrap').style.setProperty('--color',colors[Math.floor(r()*colors.length)]);$('clipping').style.setProperty('--angle',((r()-.5)*2.1).toFixed(2)+'deg');$('excerpt').textContent=displayText(c);$('excerpt').className='excerpt'+(c.type==='quote'?' quote':'');setPhase('choose');$('realBtn').focus({preventScroll:true});}
+function start(randomize=false){let seed=new URLSearchParams(location.search).get('seed')?.trim()||'';if(randomize||!seed){const bytes=new Uint32Array(2);if(window.crypto?.getRandomValues){crypto.getRandomValues(bytes);seed='futam-'+Array.from(bytes,x=>x.toString(36)).join('-');}else seed='futam-'+Math.random().toString(36).slice(2,12);}const deck=buildDeck(seed);state={seed,deck,index:0,points:CONFIG.startPoints,mult:CONFIG.startMultiplier,history:[]};switchView('game');showCard();}
+function updateStats(){$('points').textContent=num(state.points);$('mult').textContent=state.mult+'%';$('total').textContent=num(finalPoints(state.points,state.mult));$('mult').style.color=state.mult<=30?'#aa423c':'';}
+function showCard(){const c=state.deck[state.index];if(!c){finish(false);return;}updateStats();$('round').textContent=`${state.index+1} / ${state.deck.length}. részlet`;$('progressFill').style.width=(state.index/state.deck.length*100)+'%';const bar=$('progressFill').parentElement;bar.setAttribute('aria-valuemax',state.deck.length);bar.setAttribute('aria-valuenow',state.index);const r=rng(state.seed+'|paper|'+state.index);$('scrap').style.setProperty('--color',colors[Math.floor(r()*colors.length)]);$('clipping').style.setProperty('--angle',((r()-.5)*2.1).toFixed(2)+'deg');$('excerpt').textContent=displayText(c);$('excerpt').className='excerpt'+(c.type==='quote'?' quote':'');setPhase('choose');$('realBtn').focus({preventScroll:true});}
 function choose(guessFake){if(phase!=='choose')return;const c=state.deck[state.index];const hit=guessFake===c.isFake;if(!c.isFake&&hit){setPhase('date');$('dateRange').value=Math.floor((minMonth+maxMonth)/2);updateDate();$('dateRange').focus({preventScroll:true});return;}let delta=0;if(c.isFake){const old=state.mult;state.mult=Math.max(0,old+(hit?CONFIG.multStep:-CONFIG.multStep));delta=state.mult-old;}complete({c,hit,guessFake,delta,earned:0,diff:null,guessMonth:null});}
 function updateDate(){$('dateVal').textContent=fmtMonth(Number($('dateRange').value));}
-function dateFeedback(diff,realMonth){if(diff===0)return 'Telitalálat!';if(diff<=2)return 'Majdnem tökéletes!';if(diff===3)return 'Egész közel jártál.';const expected=randomExpectedError(realMonth);if(diff<expected)return 'Jobb, mint a véletlen tipp átlagosan.';if(diff===expected)return 'A véletlen tipp átlagos hibája.';return 'Ezúttal a véletlen tipp átlagosan jobban teljesített volna.';}
+function dateFeedback(diff,realMonth){if(diff===0)return 'Telitalálat!';if(diff<=2)return 'Majdnem tökéletes!';if(diff===3)return 'Egész közel jártál.';const expected=randomExpectedError(realMonth);if(diff<expected)return 'Jobb, mint egy átlagos véletlen tipp!';if(diff===expected)return 'A véletlen tipp átlagos hibája.';return 'Egy véletlen tipp átlagosan jobban teljesített volna.';}
 function submitDate(){if(phase!=='date')return;const c=state.deck[state.index];const guessMonth=Number($('dateRange').value),diff=Math.abs(guessMonth-monthIndex(c.date)),earned=dateScore(diff,monthIndex(c.date));state.points=Math.round((state.points+earned)*10)/10;complete({c,hit:true,guessFake:false,delta:0,earned,diff,guessMonth});}
-function complete(record){state.history.push(record);updateStats();setPhase('reveal');const {c,hit,delta,earned,diff,guessMonth}=record;const reveal=$('reveal');reveal.className='reveal '+(hit?'good':'bad');$('revealLabel').textContent=c.isFake?'KAMU · KITALÁLT SZÖVEG':'QUBIT · EREDETI KÖZLÉS';$('revealTitle').textContent=hit?(c.isFake?'Kiszúrtad!':diff===0?'Pontos hónap!':`${diff} hónappal tévedtél.`):(c.isFake?'Ez kitalált szöveg volt, nem jelent meg a Qubit-en.':'Pedig ez Qubit volt.');$('revealDetails').textContent=c.isFake?`${delta>0?'+':''}${delta} százalékpont a szorzóhoz.`:hit?`${dateFeedback(diff,monthIndex(c.date))} +${num(earned)} pont.`:'0 pont; a szorzó változatlan.';$('sourceMeta').hidden=c.isFake&&!hit;$('sourceMeta').textContent=c.isFake?'Ez a szöveg kitalált.':`${c.author} · ${fmtDate(c.date)}`;$('source').hidden=c.isFake;if(!c.isFake)$('source').href=c.url;else $('source').removeAttribute('href');$('nextBtn').textContent=state.mult===0?'Game over – eredmény':state.index===state.deck.length-1?'Végeredmény':'Következő';$('nextBtn').focus({preventScroll:true});}
+function complete(record){state.history.push(record);updateStats();setPhase('reveal');const {c,hit,delta,earned,diff,guessMonth}=record;const reveal=$('reveal');reveal.className='reveal '+(hit?'good':'bad');$('revealLabel').textContent=c.isFake?'KAMU · KITALÁLT SZÖVEG':'QUBIT · EREDETI KÖZLÉS';$('revealTitle').textContent=hit?(c.isFake?'Kiszúrtad!':diff===0?'Pontos hónap!':`${diff} hónappal tévedtél.`):(c.isFake?'Most nem találtad el.':'Pedig ez Qubit volt.');$('revealDetails').textContent=c.isFake?`${delta>0?'+':''}${delta} százalékpont a szorzóhoz.`:hit?`${dateFeedback(diff,monthIndex(c.date))} Jutalmad: +${num(earned)} pont az alapponthoz.`:'0 pont; a szorzó változatlan.';$('sourceMeta').hidden=c.isFake;$('sourceMeta').textContent=c.isFake?'':`${c.author} · ${fmtDate(c.date)}`;$('source').hidden=c.isFake;if(!c.isFake)$('source').href=c.url;else $('source').removeAttribute('href');$('nextBtn').textContent=state.mult===0?'Game over – eredmény':state.index===state.deck.length-1?'Végeredmény':'Következő';$('nextBtn').focus({preventScroll:true});}
 function next(){if(phase!=='reveal')return;if(state.mult===0){finish(true);return;}state.index++;if(state.index>=state.deck.length)finish(false);else showCard();}
 function stats(){const h=state.history,re=h.filter(x=>!x.c.isFake),fa=h.filter(x=>x.c.isFake),dates=h.filter(x=>x.diff!==null);return {realHits:re.filter(x=>x.hit).length,realTotal:re.length,fakeHits:fa.filter(x=>x.hit).length,fakeTotal:fa.length,avg:dates.length?num(dates.reduce((a,x)=>a+x.diff,0)/dates.length)+' hó':'–'};}
-function finish(lost){phase='end';switchView('end');const s=stats();$('endLabel').textContent=lost?'GAME OVER · ELFOGYOTT A SZORZÓ':'LAPZÁRTA · VÉGE A FUTAMNAK';$('endTitle').textContent=lost?'A valóság kifogott rajtad.':'Végeredmény';$('finalScore').textContent=num(finalPoints(state.points,state.mult));$('formula').textContent=`${num(state.points)} alappont × ${state.mult}% = ${num(finalPoints(state.points,state.mult))} pont`;const g=$('resultGrid');g.replaceChildren();for(const [label,value] of [['Felismert Qubit',`${s.realHits} / ${s.realTotal}`],['Kiszúrt kamu',`${s.fakeHits} / ${s.fakeTotal}`],['Átlagos dátumeltérés',s.avg],['Teljesített kör',`${state.history.length} / ${state.deck.length}`],['Versenykód',state.seed]]){let div=document.createElement('div'),lab=document.createElement('span'),val=document.createElement('strong');lab.className='small';lab.textContent=label;val.textContent=value;val.style.overflowWrap='anywhere';div.append(lab,val);g.append(div);}const h=$('history');h.replaceChildren();state.history.forEach((r,i)=>{const a=document.createElement('article'),title=document.createElement('b'),p=document.createElement('p'),meta=document.createElement('p');title.textContent=`${i+1}. ${r.hit?'✓':'×'} ${r.c.isFake?'Kamu':'Qubit'}`;p.textContent=displayText(r.c);meta.className='small';meta.textContent=r.c.isFake?'Kitalált szöveg.':`${r.c.author} · ${fmtDate(r.c.date)}${r.diff===null?'':` · tipp: ${fmtMonth(r.guessMonth)} (+${num(r.earned)} pont)`}`;a.append(title,p,meta);if(!r.c.isFake){const link=document.createElement('a');link.textContent='Eredeti cikk ↗';link.href=r.c.url;link.target='_blank';link.rel='noopener noreferrer';a.append(link);}h.append(a);});state.finishedAt=new Date();$('resultDate').textContent='Dátum: '+formatTimestamp(state.finishedAt);$('copyStatus').textContent='';}
+function finish(lost){phase='end';switchView('end');const s=stats();$('endLabel').textContent=lost?'GAME OVER · ELFOGYOTT A SZORZÓ':'LAPZÁRTA · VÉGE A FUTAMNAK';$('endTitle').textContent=lost?'A valóság kifogott rajtad.':'Végeredmény';$('finalScore').textContent=num(finalPoints(state.points,state.mult));$('formula').textContent=`${num(state.points)} alappont × ${state.mult}% = ${num(finalPoints(state.points,state.mult))} pont`;const g=$('resultGrid');g.replaceChildren();for(const [label,value] of [['Felismert Qubit',`${s.realHits} / ${s.realTotal}`],['Kiszúrt kamu',`${s.fakeHits} / ${s.fakeTotal}`],['Átlagos dátumeltérés',s.avg],['Teljesített kör',`${state.history.length} / ${state.deck.length}`],['Versenykód',state.seed]]){let div=document.createElement('div'),lab=document.createElement('span'),val=document.createElement('strong');lab.className='small';lab.textContent=label;val.textContent=value;val.style.overflowWrap='anywhere';div.append(lab,val);g.append(div);}const h=$('history');h.replaceChildren();state.history.forEach((r,i)=>{const a=document.createElement('article'),title=document.createElement('b'),p=document.createElement('p'),meta=document.createElement('p');title.textContent=`${i+1}. ${r.hit?'✓':'×'} ${r.c.isFake?'Kamu':'Qubit'}`;p.textContent=displayText(r.c);meta.className='small';meta.textContent=r.c.isFake?'Kitalált szöveg.':`${r.c.author} · ${fmtDate(r.c.date)}${r.diff===null?'':` · tipp: ${fmtMonth(r.guessMonth)} (+${num(r.earned)} pont)`}`;a.append(title,p,meta);if(!r.c.isFake){const link=document.createElement('a');link.textContent='Eredeti cikk ↗';link.href=r.c.url;link.target='_blank';link.rel='noopener noreferrer';a.append(link);}h.append(a);});state.finishedAt=new Date();$('resultDate').textContent='Dátum: '+formatTimestamp(state.finishedAt);$('copyStatus').textContent='';showRanking();}
 function formatTimestamp(d){return new Intl.DateTimeFormat('hu-HU',{year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit'}).format(d);}
 function saveResult(){if(phase!=='end')return;const c=document.createElement('canvas');c.width=1200;c.height=1000;const g=c.getContext('2d');const ink='#17201d',paper='#f4efe4';g.fillStyle=paper;g.fillRect(0,0,c.width,c.height);g.fillStyle=ink;const line=(text,x,y,size,weight=500,color=ink)=>{g.fillStyle=color;g.font=`${weight} ${size}px system-ui, sans-serif`;g.fillText(text,x,y);};line('QUBIT vagy KAMU ?',70,104,64,900);g.fillRect(70,135,1060,4);line(state.mult===0?'GAME OVER':'VÉGEREDMÉNY',70,205,27,800);line(num(finalPoints(state.points,state.mult)),65,365,145,950);line(`${num(state.points)} alappont × ${state.mult}%`,70,423,34,600);const st=stats();const entries=[['Felismert Qubit',`${st.realHits} / ${st.realTotal}`],['Kiszúrt kamu',`${st.fakeHits} / ${st.fakeTotal}`],['Átlagos dátumeltérés',st.avg],['Teljesített kör',`${state.history.length} / ${state.deck.length}`]];entries.forEach(([label,value],i)=>{const x=70+(i%2)*550,y=480+Math.floor(i/2)*126;g.fillStyle='#c8c3b6';g.fillRect(x,y,510,2);line(label,x,y+34,25,500,'#5e625a');line(value,x,y+85,43,850);});g.fillStyle='#c8c3b6';g.fillRect(70,748,1060,2);line('Versenykód',70,785,23,500,'#5e625a');g.font='800 32px system-ui, sans-serif';g.fillStyle=ink;g.fillText(state.seed,70,830,1060);line('Dátum: '+formatTimestamp(state.finishedAt),70,908,27,600);const d=state.finishedAt;const date=[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');const a=document.createElement('a');a.download=`qubit-vagy-kamu-${date}.png`;a.href=c.toDataURL('image/png');a.click();$('copyStatus').textContent='A dátumozott eredménykép mentése elindult.';}
 $('infoBtn').onclick=()=>$('rules').showModal();$('closeRules').onclick=()=>$('rules').close();$('realBtn').onclick=()=>choose(false);$('fakeBtn').onclick=()=>choose(true);$('dateRange').oninput=updateDate;$('submitDate').onclick=submitDate;$('nextBtn').onclick=next;$('saveResult').onclick=saveResult;$('restart').onclick=()=>start(true);
 document.addEventListener('keydown',e=>{if($('rules').open||e.repeat||e.ctrlKey||e.altKey||e.metaKey||['INPUT','TEXTAREA'].includes(e.target.tagName))return;if(phase==='choose'&&e.key.toLowerCase()==='q')choose(false);else if(phase==='choose'&&e.key.toLowerCase()==='k')choose(true);});
+// Csak a Game API kulcsot illeszd az idézőjelek közé!
+const LOOTLOCKER_GAME_KEY = "dev_30c6dacd9de84c84922b12e233dae326";
+const BOARD_KEY = "qubitkamu";
+const shared=!!LOOTLOCKER_GAME_KEY.trim();
+const localKey='mersevibe.qubitkamu.toplista.17.v1';
+const readLocal=()=>JSON.parse(localStorage.getItem(localKey)||'[]');
+let session,entryId;
+async function request(path,data,token){
+  const headers={};
+  if(token)headers['x-session-token']=token;
+  if(data)headers['Content-Type']='application/json';
+  const res=await fetch('https://api.lootlocker.io/game/'+path,{
+    headers,method:data?'POST':'GET',body:JSON.stringify(data),signal:AbortSignal.timeout(15000)
+  });
+  if(!res.ok)throw Error('LootLocker '+res.status);
+  return res.status===204?{}:res.json();
+}
+async function guest(){
+  const data={game_key:LOOTLOCKER_GAME_KEY.trim(),game_version:'1.4.0.0'};
+  const key='qubitkamu.guest';
+  try{const id=localStorage.getItem(key);if(id)data.player_identifier=id}catch{}
+  const response=await request('v2/session/guest',data);
+  if(!response.session_token)throw Error('Guest');
+  try{if(response.player_identifier)localStorage.setItem(key,response.player_identifier)}catch{}
+  return response.session_token;
+}
+async function leaderboard(entry){
+  try{
+    const token=await(session??=guest());
+    const path='leaderboards/'+encodeURIComponent(BOARD_KEY);
+    if(entry)await request(path+'/submit',{
+      member_id:entryId,score:Math.round(entry.score*10),metadata:JSON.stringify({nick:entry.nick})
+    },token);
+    const {items}=await request(path+'/list?count=50',undefined,token);
+    return items.map(item=>{
+      let nick='Névtelen';
+      try{const n=JSON.parse(item.metadata).nick;if(typeof n==='string')nick=n.slice(0,20)}catch{}
+      return {nick,score:item.score/10};
+    });
+  }catch(err){session=null;throw err}
+}
+let viewId=0;
+async function showRanking(){
+  if(shared)entryId=Array.from(crypto.getRandomValues(new Uint32Array(4)),x=>x.toString(16).padStart(8,'0')).join('');
+  const id=++viewId;
+  $('submitScore').disabled=false;
+  $('leaders').replaceChildren();
+  $('rankingStatus').textContent=shared?'Nyilvános toplista · Csak becenevet adj meg.':'Helyi toplista · Csak ebben a böngészőben látható.';
+  try {
+    const rows=shared?await leaderboard():readLocal();
+    if(id===viewId)renderRanking(rows);
+  }catch{if(id===viewId)$('rankingStatus').textContent='A toplista nem érhető el.'}
+}
+function renderRanking(rows){
+  $('leaders').replaceChildren();
+  for(const row of rows){
+    const li=document.createElement('li'),b=document.createElement('b');
+    b.textContent=num(row.score);li.append(b,row.nick);$('leaders').append(li);
+  }
+}
+$('scoreForm').onsubmit=async e=>{
+  e.preventDefault();
+  const nick=$('nick').value.trim();
+  if(!nick||phase!=='end'||$('submitScore').disabled)return;
+  const id=++viewId,score=finalPoints(state.points,state.mult);
+  $('submitScore').disabled=true;
+  try {
+    let rows;
+    if(shared) rows=await leaderboard({nick,score});
+    else{
+      rows=[...readLocal(),{nick,score}].sort((a,b)=>b.score-a.score).slice(0,50);
+      localStorage.setItem(localKey,JSON.stringify(rows));
+    }
+    if(id!==viewId)return;
+    renderRanking(rows);
+    $('rankingStatus').textContent=(shared?'Közös':'Helyi')+' toplista · A legjobb 50 eredmény látható.';
+  }catch{
+    if(id!==viewId)return;
+    $('submitScore').disabled=false;
+    $('rankingStatus').textContent='Nem sikerült a mentés. Próbáld újra.';
+  }
+};
+
 init();start();if(document.fonts?.ready)document.fonts.ready.then(fitViewport);
 </script></body></html>
